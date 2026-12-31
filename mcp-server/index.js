@@ -126,7 +126,7 @@ forward(
 );
 forward(
   "add_object",
-  "Fügt ein Objekt hinzu. object = einer von: skier, skier_shoulder_front, skier_shoulder_back, snowplow, snowboarder, sled, snowmobile, groomer, injured, tree, fence, sign, text, velocity, dimension, line, arrow, vshape, rect, embankment, liftpole. x/y = Mittelpunkt (optional, Standard Canvas-Mitte). color optional (Name oder Hex), rotation in Grad, text für text/sign/velocity/dimension, shape für sign (round|square|rect|triangle|diamond).",
+  "Fügt ein Objekt hinzu. object = einer von: skier, skier_shoulder_front, skier_shoulder_back, snowplow, snowboarder, sled, snowmobile, groomer, injured, tree, fence, sign, text, velocity, dimension, line, arrow, vshape, rect, embankment, liftpole. x/y = Mittelpunkt (optional, Standard Canvas-Mitte). color optional (Name oder Hex), rotation in Grad, text für text/sign/velocity/dimension, shape für sign (round|square|rect|triangle|diamond). dimension ohne text zeigt die Länge laut Maßstab der Skizze.",
   {
     object: z.string(),
     x: z.number().optional(),
@@ -141,11 +141,11 @@ forward("move_object", "Verschiebt ein Objekt. id = Objekt-ID; x/y = neuer Mitte
 forward("rotate_object", "Setzt die Rotation eines Objekts (absolute Grad).", { id: z.number(), rotation: z.number() });
 forward("scale_object", "Skaliert ein Objekt um den Faktor (z. B. 1.2 = 20% größer, 0.8 = kleiner).", { id: z.number(), factor: z.number() });
 forward("set_color", "Setzt die Farbe eines einfärbbaren Objekts (Farbname wie rot/blau/gelb oder Hex #RRGGBB).", { id: z.number(), color: z.string() });
-forward("set_text", "Setzt den Text/die Beschriftung (nur text, sign, velocity, dimension).", { id: z.number(), text: z.string() });
+forward("set_text", "Setzt den Text/die Beschriftung (nur text, sign, velocity, dimension). Bei dimension ersetzt der Text die aus dem Maßstab berechnete Länge.", { id: z.number(), text: z.string() });
 forward("delete_object", "Entfernt ein Objekt aus der Skizze.", { id: z.number() });
 forward(
   "set_scene",
-  "Setzt Szenario-Metadaten (nur übergebene Felder werden geändert): name, coordSys (utm|wgs84), zone, east, north, lat, lon, aspectDeg, slope, crossSlope, desc, visible, showCopyright.",
+  "Setzt Szenario-Metadaten (nur übergebene Felder werden geändert): name, coordSys (utm|wgs84), zone, east, north, lat, lon, aspectDeg, slope, crossSlope, desc, visible, showCopyright, pxPerM (Maßstab: Pixel pro Meter, null = ohne Maßstab).",
   {
     name: z.string().optional(),
     coordSys: z.enum(["utm", "wgs84"]).optional(),
@@ -159,7 +159,8 @@ forward(
     crossSlope: z.number().optional(),
     desc: z.string().optional(),
     visible: z.boolean().optional(),
-    showCopyright: z.boolean().optional()
+    showCopyright: z.boolean().optional(),
+    pxPerM: z.number().positive().nullable().optional()
   },
   { mapArgs: (a) => ({ scene: a }) }
 );

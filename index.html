@@ -1,9 +1,18 @@
-<!-- Skisim 2026.09.0001 -->
+<!-- Skisim 2026.12.0001 -->
 <!-- Titel ohne Version, Import-Größenlimit, Release-Skript & Logik-Tests
 
 Apache V2 License
-2026-09-07
+2026-12-31
 Christian Klingler, asolvo
+
+Neu in 2026.12.0001 (Maßstab für die Skizze, ADR-0033):
+- Neue Skizzen haben einen Maßstab (Standard: 50 px = 1 m). Die Maßzahl der Bemaßung
+  ergibt sich aus der Länge der Linie und läuft beim Ziehen mit.
+- Bemaßung bearbeiten: Länge in Metern eingeben (die Linie passt sich an) oder mit der
+  Linie den Maßstab der ganzen Skizze festlegen; eigener Text bleibt möglich.
+- Szenario-Dialog: Maßstab ein/aus und dargestellte Breite in Metern.
+- Maßstabsleiste unten rechts auf der Zeichenfläche und im PNG-Export.
+- Bestehende Skizzen bleiben unverändert: ohne Maßstab, Beschriftungen wie eingetragen.
 
 Neu in 2026.09.0001 (Freemium-Test: Werkzeug frei, sauberer Export kostet, ADR-0032):
 - Das Gast-Limit (bisher nur 1 Personen-Figur) ist ersatzlos entfallen — Objekte sind
@@ -794,7 +803,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             </div>
         </div>
         <a href="https://alpinesicherheit.com/skisimulation/" target="_blank" class="modal-link">alpinesicherheit.com/skisim</a>
-        <div class="popup-version">2026.09.0001</div>
+        <div class="popup-version">2026.12.0001</div>
     </div>
 </div>
 
@@ -855,10 +864,18 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         <button type="button" class="close-btn" id="close-edit" aria-label="Schließen" onclick="closeEdit()">&times;</button>
         <h3 id="em-title">Bearbeiten</h3>
         <div class="modal-body">
+            <div class="btn-group" id="dimModeGroup" role="group" aria-label="Maßzahl" style="display:none; margin-bottom:15px;">
+                <button type="button" class="seg" data-val="auto"><span class="seg-check">✓</span><span id="dim-opt-auto">Aus Maßstab</span></button>
+                <button type="button" class="seg" data-val="text"><span class="seg-check">✓</span><span id="dim-opt-text">Eigener Text</span></button>
+            </div>
             <div class="form-group">
                 <label id="editLabel" for="editInput">Text ändern:</label>
-                <input type="text" id="editInput" autocomplete="off">
+                <input type="text" id="editInput" autocomplete="off" aria-describedby="editError">
+                <div id="editError" class="error-msg" role="alert"></div>
             </div>
+            <label id="dimCalRow" style="display:none; align-items:center; gap:8px; margin-bottom:15px; font-size:14px; color:var(--md-on-surface); cursor:pointer;">
+                <input type="checkbox" id="dimCal"> <span id="dim-lbl-cal">Maßstab der Skizze nach dieser Linie festlegen</span>
+            </label>
             <div class="login-actions">
                 <button class="btn-secondary" id="em-cancel" onclick="closeEdit()">Abbrechen</button>
                 <button class="btn-primary" id="editOkBtn">OK</button>
@@ -913,6 +930,14 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             <div class="form-group">
                 <label id="sc-lbl-desc" for="scDesc">Beschreibung</label>
                 <textarea id="scDesc" rows="3"></textarea>
+            </div>
+            <label style="display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:14px; color:var(--md-on-surface); cursor:pointer;">
+                <input type="checkbox" id="scScaleOn"> <span id="sc-lbl-scale">Maßstab verwenden</span>
+            </label>
+            <div class="form-group">
+                <label id="sc-lbl-width" for="scScaleWidth">Dargestellte Breite (m)</label>
+                <input type="text" id="scScaleWidth" inputmode="decimal" autocomplete="off" style="width:90px;" aria-describedby="scScaleError">
+                <div id="scScaleError" class="error-msg" role="alert"></div>
             </div>
             <label style="display:flex; align-items:center; gap:8px; font-size:14px; color:var(--md-on-surface); cursor:pointer;">
                 <input type="checkbox" id="scShow" checked> <span id="sc-lbl-show">In Skizze anzeigen</span>
@@ -1030,6 +1055,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     //                            Eingabe inkl. Marquee (ADR-0028), Farbleiste,
     //                            Schilder, Szenario-Dialog
     // Legende                 – Legende auf der Zeichenfläche/im PNG-Export (ADR-0024)
+    // Maßstab                 – Maßzahlen aus der Länge, Maßstabsleiste (ADR-0033)
     // Dateinamen & Ordnerwahl – sprechende Dateinamen, File System Access API (ADR-0027)
     // EXPORT FUNCTIONALITY    – PNG-Export
     // SAVE FUNCTIONALITY      – Projekt als JSON speichern
@@ -1064,7 +1090,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         lmInfo: "Zeichnen, Speichern und Laden sind <strong>kostenlos und unbegrenzt</strong>.<br>Ohne Lizenz tragen Bild-Export und Teilen ein „ENTWURF“-Wasserzeichen.<br>Mit Lizenz: sauberer PNG-Export ohne Wasserzeichen,<br>Teilen, Copyright-Zeile und KI-Fernsteuerung.", lmRequest: "Lizenz anfordern:",
         edit: "Bearbeiten", ok: "OK", color: "Farbe",
         guestStatus: "Gast (keine Lizenz)",
-        editText: "Text ändern:", editSpeed: "Geschwindigkeit in km/h:", editDim: "Maß / Beschriftung:",
+        editText: "Text ändern:", editSpeed: "Geschwindigkeit in km/h:", editDim: "Maß / Beschriftung:", dimMode: "Maßzahl", dimAuto: "Aus Maßstab", dimText: "Eigener Text", dimLength: "Länge in Metern:", dimCal: "Maßstab der Skizze nach dieser Linie festlegen", errLength: "Bitte eine Länge größer als 0 eingeben.", errLengthRange: "Diese Länge passt beim aktuellen Maßstab nicht auf die Fläche. Möglich sind {min} bis {max}.", errScaleRange: "Dieser Maßstab liegt außerhalb des möglichen Bereichs.",
         featNotIncluded: "Diese Funktion ist in deiner Lizenz nicht enthalten.", featNeedsLicense: "Diese Funktion benötigt eine aktive Lizenz.",
         errInvalidKey: "Schlüssel ungültig.", errRevoked: "Lizenz wurde widerrufen.", errExpired: "Lizenz ist abgelaufen.", errRate: "Zu viele Versuche. Bitte später erneut.", errMissing: "Bitte einen Schlüssel eingeben.", errServer: "Verbindungs-/Serverfehler", errVerify: "Token-Verifikation fehlgeschlagen.",
         // 2026.09.0001 (ADR-0032): Werkzeug frei — bezahlt wird der saubere Export
@@ -1079,9 +1105,9 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         importBadFormat: "Fehler: Ungültiges Dateiformat oder keine Objekte gefunden.", importReadError: "Fehler beim Lesen der Datei.", importTooLarge: "Datei zu groß (max. 5 MB).",
         canvasLabel: "Zeichenfläche der Unfallskizze. Mit Tab werden platzierte Objekte der Reihe nach ausgewählt.",
         a11yAdded: "Hinzugefügt:", a11yRemoved: "Entfernt:", a11ySelected: "Ausgewählt:", a11yNone: "Keine Auswahl", a11yImportOk: "Projekt geladen,", a11yObjects: "Objekte", a11ySelectedSuffix: "ausgewählt", closeDialog: "Schließen", a11ySaved: "Gespeichert:", fnDefault: "Skizze", fnPng: "PNG-Bild", fnJson: "Skisim-Projekt (JSON)",
-        shareNotSupported: "Teilen nicht unterstützt.", shareTitle: "Ski-Unfallskizze", shareText: "Erstellt mit Ski-Simulation 2026.09.0001",
+        shareNotSupported: "Teilen nicht unterstützt.", shareTitle: "Ski-Unfallskizze", shareText: "Erstellt mit Ski-Simulation 2026.12.0001",
         dockTitle: "Objekte", signLabel: "Schild", shape: "Form",
-        tScene: "Szenario", scTitle: "Szenario", scName: "Ortsbezeichnung", scCoords: "Koordinaten", scUtm: "UTM-Koordinaten", scAspect: "Exposition", scDeg: "Grad", scSlope: "Neigung (°)", scCross: "Querneigung (°)", scDesc: "Beschreibung", scShow: "In Skizze anzeigen", scCopyright: "Copyright anzeigen", scApply: "Übernehmen", scPhEast: "Rechtswert", scPhNorth: "Hochwert", scPhLat: "Breite (Lat)", scPhLon: "Länge (Lon)", legUtm: "UTM", legAspect: "Exposition", legSlope: "Neigung", legCross: "Querneigung",
+        tScene: "Szenario", scTitle: "Szenario", scName: "Ortsbezeichnung", scCoords: "Koordinaten", scUtm: "UTM-Koordinaten", scAspect: "Exposition", scDeg: "Grad", scSlope: "Neigung (°)", scCross: "Querneigung (°)", scDesc: "Beschreibung", scShow: "In Skizze anzeigen", scCopyright: "Copyright anzeigen", scApply: "Übernehmen", scScale: "Maßstab verwenden", scWidth: "Dargestellte Breite (m)", scPhEast: "Rechtswert", scPhNorth: "Hochwert", scPhLat: "Breite (Lat)", scPhLon: "Länge (Lon)", legUtm: "UTM", legAspect: "Exposition", legSlope: "Neigung", legCross: "Querneigung",
         objText: "Textfeld", objVelocity: "Geschwindigkeits-Vektor", objBemassung: "Bemaßung", objLine: "Linie", objArrow: "Pfeil", objVshape: "V-Form", objRect: "Box / Hindernis", objSign: "Schild",
         objSkiBlue: "Skifahrer (gerade)", objSkiGreen: "Skifahrer", objSkiLeft: "Skifahrer (Schulter vor)", objSkiRight: "Skifahrer (Schulter zurück)", objPlow: "Pflugfahrer", objBoarder: "Snowboarder", objSled: "Rodler", objSnowmobile: "Schneemobil", objGroomer: "Pistenraupe", objInjured: "Verletzte Person", objTree: "Baum", objFence: "Fangzaun", objBoeschung: "Böschung", objLiftpole: "Liftstütze", objDefault: "Objekt",
         instructions: `<li><strong>Objekte:</strong> Ziehen (Maus) oder Antippen (Touch).</li>
@@ -1110,7 +1136,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         lmInfo: "Drawing, saving and loading are <strong>free and unlimited</strong>.<br>Without a license, image export and sharing carry a “DRAFT” watermark.<br>With a license: clean PNG export without watermark,<br>sharing, copyright line and AI remote control.", lmRequest: "Request a license:",
         edit: "Edit", ok: "OK", color: "Color",
         guestStatus: "Guest (no license)",
-        editText: "Change text:", editSpeed: "Speed in km/h:", editDim: "Measurement / label:",
+        editText: "Change text:", editSpeed: "Speed in km/h:", editDim: "Measurement / label:", dimMode: "Measurement", dimAuto: "From scale", dimText: "Custom text", dimLength: "Length in metres:", dimCal: "Set the sketch scale from this line", errLength: "Please enter a length greater than 0.", errLengthRange: "This length does not fit the canvas at the current scale. Possible: {min} to {max}.", errScaleRange: "This scale is outside the possible range.",
         featNotIncluded: "This feature is not included in your license.", featNeedsLicense: "This feature requires an active license.",
         errInvalidKey: "Invalid key.", errRevoked: "License has been revoked.", errExpired: "License has expired.", errRate: "Too many attempts. Please try again later.", errMissing: "Please enter a key.", errServer: "Connection/server error", errVerify: "Token verification failed.",
         // 2026.09.0001 (ADR-0032): tool is free — the clean export is what you pay for
@@ -1125,9 +1151,9 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         importBadFormat: "Error: invalid file format or no objects found.", importReadError: "Error reading the file.", importTooLarge: "File too large (max 5 MB).",
         canvasLabel: "Sketch canvas for the accident diagram. Press Tab to cycle through placed objects.",
         a11yAdded: "Added:", a11yRemoved: "Removed:", a11ySelected: "Selected:", a11yNone: "No selection", a11yImportOk: "Project loaded,", a11yObjects: "objects", a11ySelectedSuffix: "selected", closeDialog: "Close", a11ySaved: "Saved:", fnDefault: "Sketch", fnPng: "PNG image", fnJson: "Skisim project (JSON)",
-        shareNotSupported: "Sharing not supported.", shareTitle: "Ski accident sketch", shareText: "Created with Ski Simulation 2026.09.0001",
+        shareNotSupported: "Sharing not supported.", shareTitle: "Ski accident sketch", shareText: "Created with Ski Simulation 2026.12.0001",
         dockTitle: "Objects", signLabel: "Sign", shape: "Shape",
-        tScene: "Scenario", scTitle: "Scenario", scName: "Location name", scCoords: "Coordinates", scUtm: "UTM coordinates", scAspect: "Aspect", scDeg: "Degrees", scSlope: "Slope (°)", scCross: "Cross-slope (°)", scDesc: "Description", scShow: "Show in sketch", scCopyright: "Show copyright", scApply: "Apply", scPhEast: "Easting", scPhNorth: "Northing", scPhLat: "Latitude", scPhLon: "Longitude", legUtm: "UTM", legAspect: "Aspect", legSlope: "Slope", legCross: "Cross-slope",
+        tScene: "Scenario", scTitle: "Scenario", scName: "Location name", scCoords: "Coordinates", scUtm: "UTM coordinates", scAspect: "Aspect", scDeg: "Degrees", scSlope: "Slope (°)", scCross: "Cross-slope (°)", scDesc: "Description", scShow: "Show in sketch", scCopyright: "Show copyright", scApply: "Apply", scScale: "Use scale", scWidth: "Width shown (m)", scPhEast: "Easting", scPhNorth: "Northing", scPhLat: "Latitude", scPhLon: "Longitude", legUtm: "UTM", legAspect: "Aspect", legSlope: "Slope", legCross: "Cross-slope",
         objText: "Text field", objVelocity: "Velocity vector", objBemassung: "Dimension", objLine: "Line", objArrow: "Arrow", objVshape: "V-shape", objRect: "Box / obstacle", objSign: "Sign",
         objSkiBlue: "Skier (straight)", objSkiGreen: "Skier", objSkiLeft: "Skier (shoulder forward)", objSkiRight: "Skier (shoulder back)", objPlow: "Snowplow skier", objBoarder: "Snowboarder", objSled: "Sledder", objSnowmobile: "Snowmobile", objGroomer: "Snow groomer", objInjured: "Injured person", objTree: "Tree", objFence: "Safety net", objBoeschung: "Embankment", objLiftpole: "Lift pylon", objDefault: "Object",
         instructions: `<li><strong>Objects:</strong> Drag (mouse) or tap (touch).</li>
@@ -1229,6 +1255,8 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         const lmi = document.getElementById('lm-info'); if (lmi) lmi.innerHTML = t('lmInfo'); setText('lm-request-label', t('lmRequest'));
         const lk = document.getElementById('licenseKey'); if (lk) lk.placeholder = t('keyPlaceholder');
         setText('lm-cancel', t('cancel')); setText('activateBtn', t('activate'));
+        setText('dim-opt-auto', t('dimAuto')); setText('dim-opt-text', t('dimText')); setText('dim-lbl-cal', t('dimCal')); setAriaLabel('dimModeGroup', t('dimMode')); // 2026.12.0001
+        setText('sc-lbl-scale', t('scScale')); setText('sc-lbl-width', t('scWidth'));
         setText('em-title', t('edit')); setText('em-cancel', t('cancel')); setText('editOkBtn', t('ok'));
         setText('lbl-farbe', t('color'));
         setText('lbl-shape', t('shape'));
@@ -1460,7 +1488,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         let tpl, nx, ny;
         if (activePlayerIndex !== -1 && activeObjects[activePlayerIndex]) {
             const src = activeObjects[activePlayerIndex];
-            tpl = { type: src.type, assetKey: src.assetKey, text: src.text, color: src.color, width: src.width, height: src.height, rotation: src.rotation, dockOrder: src.dockOrder };
+            tpl = { type: src.type, assetKey: src.assetKey, text: src.text, auto: src.auto === true, color: src.color, width: src.width, height: src.height, rotation: src.rotation, dockOrder: src.dockOrder };
             nx = src.x + 30; ny = src.y + 30;
         } else {
             tpl = TEMPLATES[0];
@@ -1646,7 +1674,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         { type: 'sprite', assetKey: 'fence', width: 200, height: 20, rotation: 0 },
         { type: 'text', text: 'Text', color: '#000000', width: 80, height: 30, rotation: 0 },
         { type: 'velocity', text: '40 km/h (11 m/s)', color: '#D9343B', width: 150, height: 40, rotation: 0 },
-        { type: 'bemassung', text: '5,0 m', color: '#2B2B2B', width: 200, height: 50, rotation: 0 },
+        { type: 'bemassung', text: '5,0 m', color: '#2B2B2B', width: 250, height: 50, rotation: 0 },
         { type: 'line', color: '#A6A6A6', width: 200, height: 20, rotation: 0 },
         { type: 'arrow', color: '#2C7FB8', width: 100, height: 40, rotation: 0 },
         { type: 'vshape', color: '#A6A6A6', width: 100, height: 60, rotation: 0 },
@@ -1772,6 +1800,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             if (tpl.color) obj.color = tpl.color; // v121: einfärbbare Figuren
         } else if(tpl.type === 'text' || tpl.type === 'velocity' || tpl.type === 'bemassung') {
             obj.text = tpl.text; obj.color = tpl.color;
+            if (tpl.type === 'bemassung') obj.auto = (tpl.auto !== undefined) ? tpl.auto : !!sceneMeta.pxPerM; // 2026.12.0001: Maßzahl aus dem Maßstab (ADR-0033)
         } else if(tpl.type === 'sign') {
             obj.color = tpl.color;
             obj.shape = tpl.shape || 'round';                       // v135: Schildform
@@ -2018,26 +2047,79 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         editTarget = p; editMode = p.type;
         const label = document.getElementById('editLabel');
         const input = document.getElementById('editInput');
-        if (p.type === 'velocity') {
+        input.removeAttribute('inputmode'); showFieldError('editError', 'editInput', '');
+        document.getElementById('dimModeGroup').style.display = (p.type === 'bemassung') ? 'flex' : 'none';
+        document.getElementById('dimCalRow').style.display = 'none';
+        if (p.type === 'bemassung') {
+            setDimMode((p.auto && sceneMeta.pxPerM) ? 'auto' : 'text');
+        } else if (p.type === 'velocity') {
             label.innerText = 'Geschwindigkeit in km/h:';
             input.type = 'number'; input.value = ''; input.min = '0'; input.max = '9999'; // 2026.07.0034: max. 4 Stellen (9999 km/h)
         } else {
-            label.innerText = (p.type === 'bemassung') ? 'Maß / Beschriftung:' : (p.type === 'sign' ? 'Beschriftung (\\n = neue Zeile):' : 'Text ändern:');
+            label.innerText = (p.type === 'sign' ? 'Beschriftung (\\n = neue Zeile):' : 'Text ändern:');
             input.type = 'text'; input.value = p.text || '';
         }
         openModal('editModal');
         setTimeout(function () { input.focus(); input.select(); }, 30);
     }
+    // 2026.12.0001 (ADR-0033): Bemaßung — Länge in Metern (aus dem Maßstab) oder eigener Text
+    let dimMode = 'text', _dimInitial = '';
+    function showFieldError(errId, inputId, msg) {
+        const e = document.getElementById(errId), i = document.getElementById(inputId);
+        e.innerText = msg; e.style.display = msg ? 'block' : 'none';
+        if (msg) { i.setAttribute('aria-invalid', 'true'); i.focus(); } else i.removeAttribute('aria-invalid');
+    }
+    function setDimMode(mode) {
+        const p = editTarget; if (!p) return;
+        dimMode = mode; setGroupSel('dimModeGroup', mode); showFieldError('editError', 'editInput', '');
+        const input = document.getElementById('editInput'), cal = document.getElementById('dimCal');
+        const auto = (mode === 'auto');
+        input.type = 'text';
+        if (auto) input.setAttribute('inputmode', 'decimal'); else input.removeAttribute('inputmode');
+        document.getElementById('editLabel').innerText = auto ? t('dimLength') : t('editDim');
+        document.getElementById('dimCalRow').style.display = auto ? 'flex' : 'none';
+        // Ohne Maßstab kann die Länge nur bedeuten: diese Linie legt ihn fest
+        cal.checked = cal.disabled = !sceneMeta.pxPerM;
+        if (auto) {
+            const m = sceneMeta.pxPerM ? p.width / sceneMeta.pxPerM : parseNum(p.text);
+            input.value = (m > 0) ? fmtNum(m) : '';
+        } else input.value = p.text || '';
+        _dimInitial = input.value;
+    }
+    // Liefert false (mit Fehlermeldung), wenn die Eingabe nicht übernommen werden kann.
+    function applyDimLength(p, val) {
+        const cal = document.getElementById('dimCal').checked;
+        if (!cal && val === _dimInitial) { pushHistory(); p.auto = true; return true; } // Länge nicht angefasst: Linie nicht auf die gerundete Zahl ziehen
+        const m = parseNum(val);
+        if (!(m > 0)) { showFieldError('editError', 'editInput', t('errLength')); return false; }
+        if (cal) {
+            const ppm = p.width / m;
+            if (ppm < SCALE_MIN || ppm > SCALE_MAX) { showFieldError('editError', 'editInput', t('errScaleRange')); return false; }
+            pushHistory(); sceneMeta.pxPerM = ppm;
+        } else {
+            const w = m * sceneMeta.pxPerM, maxW = Math.hypot(CW, CH);
+            if (w < DIM_MIN_PX || w > maxW) {
+                const min = Math.ceil(DIM_MIN_PX / sceneMeta.pxPerM * 100) / 100, max = Math.floor(maxW / sceneMeta.pxPerM * 100) / 100;
+                showFieldError('editError', 'editInput', t('errLengthRange').replace('{min}', fmtMeters(min)).replace('{max}', fmtMeters(max))); return false;
+            }
+            pushHistory(); p.x -= (w - p.width) / 2; p.width = w; checkBounds(p);
+        }
+        p.auto = true;
+        return true;
+    }
+    document.getElementById('dimModeGroup').addEventListener('click', function (e) { const b = e.target.closest('.seg'); if (b) { setDimMode(b.getAttribute('data-val')); document.getElementById('editInput').focus(); } });
+
     function applyEdit() {
         const input = document.getElementById('editInput');
         const val = input.value;
+        if (editTarget && editMode === 'bemassung' && dimMode === 'auto') { if (applyDimLength(editTarget, val.trim())) closeEdit(); return; }
         if (editTarget) pushHistory(); // 2026.07.0032
         if (editTarget && editMode === 'text') {
             editTarget.text = val;
             ctx.font = 'bold ' + editTarget.height + 'px Arial';
             editTarget.width = ctx.measureText(val).width + 20;
         } else if (editTarget && editMode === 'bemassung') {
-            editTarget.text = val; // Breite (Länge) bleibt unverändert
+            editTarget.text = val; editTarget.auto = false; // eigener Text, Länge bleibt unverändert
         } else if (editTarget && editMode === 'sign') {
             editTarget.text = val; // v135: Schrift passt sich beim Zeichnen der Schildgröße an
         } else if (editTarget && editMode === 'velocity') {
@@ -2327,7 +2409,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     }
 
     // v138/v139: Szenario-Metadaten (Ort, Koordinaten UTM/WGS84, Exposition, Neigung, Querneigung, Beschreibung)
-    let sceneMeta = { name: '', desc: '', coordSys: 'utm', zone: '', east: '', north: '', lat: '', lon: '', aspectDeg: null, slope: null, crossSlope: null, visible: true, showCopyright: false };
+    let sceneMeta = { name: '', desc: '', coordSys: 'utm', zone: '', east: '', north: '', lat: '', lon: '', aspectDeg: null, slope: null, crossSlope: null, visible: true, showCopyright: false, pxPerM: 50 }; // 2026.12.0001: neue Skizzen mit Standard-Maßstab (ADR-0033)
     const DIRS = [
         { deg: 0, de: 'N', en: 'N' }, { deg: 45, de: 'NO', en: 'NE' }, { deg: 90, de: 'O', en: 'E' }, { deg: 135, de: 'SO', en: 'SE' },
         { deg: 180, de: 'S', en: 'S' }, { deg: 225, de: 'SW', en: 'SW' }, { deg: 270, de: 'W', en: 'W' }, { deg: 315, de: 'NW', en: 'NW' }
@@ -2335,6 +2417,47 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     function normDeg(d) { return ((d % 360) + 360) % 360; }
     function normComma(s) { return String(s == null ? '' : s).replace(',', '.').trim(); }
     function parseNum(v) { const s = normComma(v); if (s === '') return NaN; const n = parseFloat(s); return isFinite(n) ? n : NaN; }
+    // --- Maßstab (ADR-0033): sceneMeta.pxPerM = Pixel pro Meter, null = Skizze ohne Maßstab ---
+    const SCALE_DEFAULT = 50, SCALE_MIN = 0.1, SCALE_MAX = 5000, DIM_MIN_PX = 4;
+    function sanitizeScale(v) { return (typeof v === 'number' && isFinite(v) && v > 0) ? Math.min(SCALE_MAX, Math.max(SCALE_MIN, v)) : null; }
+    function fmtNum(n) { // mindestens eine, höchstens zwei Nachkommastellen: 5,0 / 7,25
+        const s = (Math.round(n * 100) / 100).toFixed(2).replace(/0$/, '');
+        return (lang === 'en') ? s : s.replace('.', ',');
+    }
+    function fmtMeters(m) { return fmtNum(m) + ' m'; }
+    // Maßzahlen nachführen. Der Text steht auch im Objekt, damit Speichern, KI-Brücke und ältere App-Versionen ihn sehen.
+    function syncDimensions() {
+        if (!sceneMeta.pxPerM) return;
+        activeObjects.forEach(function (p) { if (p.type === 'bemassung' && p.auto) p.text = fmtMeters(p.width / sceneMeta.pxPerM); });
+    }
+    function updateScaleField() { document.getElementById('scScaleWidth').disabled = !document.getElementById('scScaleOn').checked; showFieldError('scScaleError', 'scScaleWidth', ''); }
+    let _scaleInitial = '';
+    // Maßstabsleiste unten rechts (links liegen Hilfe-Panel und Legende)
+    function drawScaleBar() {
+        const ppm = sceneMeta.pxPerM;
+        if (!ppm || sceneMeta.visible === false) return;
+        const maxM = 160 / ppm, pow = Math.pow(10, Math.floor(Math.log10(maxM)));
+        const m = [5, 2, 1].map(function (f) { return f * pow; }).find(function (v) { return v <= maxM; }) || pow;
+        const len = m * ppm;
+        let x = CW - 24 - len, y = CH - 24;
+        if (dockContainer) {
+            const dr = dockContainer.getBoundingClientRect();
+            if (dr.bottom >= CH - 4 && dr.left < x) y = dr.top - 20;          // mobil ist das Dock die untere Leiste
+            else if (dr.bottom > y - 28) x = Math.min(x, dr.left - 20 - len); // Dock reicht bis unten: links daneben
+        }
+        const lr = _legendRect;
+        if (lr && x < lr.x + lr.w + 12 && y > lr.y - 8) y = lr.y - 14;       // schmale Fläche: über die Legende
+        let label = String(parseFloat(m.toPrecision(1))); if (lang !== 'en') label = label.replace('.', ',');
+        ctx.save();
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x, y - 8); ctx.lineTo(x, y); ctx.lineTo(x + len, y); ctx.lineTo(x + len, y - 8);
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 6; ctx.stroke();
+        ctx.strokeStyle = '#1A1C1E'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.font = '600 12px Roboto, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 4; ctx.strokeText(label + ' m', x + len / 2, y - 5);
+        ctx.fillStyle = '#1A1C1E'; ctx.fillText(label + ' m', x + len / 2, y - 5);
+        ctx.restore();
+    }
     function dirLabel(deg) {
         if (deg === null || deg === undefined || isNaN(deg)) return '';
         const d = DIRS[Math.round(normDeg(deg) / 45) % 8];
@@ -2386,12 +2509,21 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         sv('scDesc', sceneMeta.desc || '');
         document.getElementById('scShow').checked = sceneMeta.visible !== false;
         document.getElementById('scCopyright').checked = sceneMeta.showCopyright === true;
+        document.getElementById('scScaleOn').checked = !!sceneMeta.pxPerM; // 2026.12.0001
+        _scaleInitial = fmtNum(CW / (sceneMeta.pxPerM || SCALE_DEFAULT)); sv('scScaleWidth', _scaleInitial); updateScaleField();
         setCoordSys(sceneMeta.coordSys || 'utm');
         setAspectNeedle(sceneMeta.aspectDeg);
         openModal('sceneModal');
         setTimeout(function () { document.getElementById('scName').focus(); }, 30);
     }
     function applyScene() {
+        // 2026.12.0001: Maßstab zuerst prüfen; eine nicht angefasste Breite ändert ihn nicht (gerundete Anzeige)
+        let ppm = null;
+        if (document.getElementById('scScaleOn').checked) {
+            const raw = document.getElementById('scScaleWidth').value.trim(), wm = parseNum(raw);
+            ppm = (raw === _scaleInitial) ? (sceneMeta.pxPerM || SCALE_DEFAULT) : CW / wm;
+            if (!(ppm >= SCALE_MIN && ppm <= SCALE_MAX)) { showFieldError('scScaleError', 'scScaleWidth', (wm > 0) ? t('errScaleRange') : t('errLength')); return; }
+        }
         pushHistory(); // 2026.07.0032
         const gv = function (id) { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
         sceneMeta.name = gv('scName').slice(0, 120);
@@ -2405,12 +2537,13 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         const dv = parseNum(gv('scAspectDeg')); sceneMeta.aspectDeg = isNaN(dv) ? null : normDeg(dv);
         const slv = parseNum(gv('scSlope')); sceneMeta.slope = isNaN(slv) ? null : Math.min(90, Math.max(0, slv));
         const cv = parseNum(gv('scCross')); sceneMeta.crossSlope = isNaN(cv) ? null : Math.min(90, Math.max(0, cv));
+        sceneMeta.pxPerM = ppm;
         sceneMeta.visible = document.getElementById('scShow').checked;
         sceneMeta.showCopyright = document.getElementById('scCopyright').checked;
         closeModal('sceneModal');
     }
     function sanitizeScene(s) {
-        const out = { name: '', desc: '', coordSys: 'utm', zone: '', east: '', north: '', lat: '', lon: '', aspectDeg: null, slope: null, crossSlope: null, visible: true, showCopyright: false };
+        const out = { name: '', desc: '', coordSys: 'utm', zone: '', east: '', north: '', lat: '', lon: '', aspectDeg: null, slope: null, crossSlope: null, visible: true, showCopyright: false, pxPerM: null };
         if (!s || typeof s !== 'object') return out;
         const str = function (v, n) { return (typeof v === 'string' || typeof v === 'number') ? String(v).slice(0, n) : ''; };
         out.name = str(s.name, 120); out.desc = str(s.desc, 400);
@@ -2422,6 +2555,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         if (typeof s.crossSlope === 'number' && isFinite(s.crossSlope)) out.crossSlope = Math.min(90, Math.max(0, s.crossSlope));
         out.visible = (s.visible !== false);
         out.showCopyright = (s.showCopyright === true); // 2026.07.0022: Copyright ist Opt-in
+        out.pxPerM = sanitizeScale(s.pxPerM); // 2026.12.0001: ältere Projekte haben keinen Maßstab -> null
         return out;
     }
     // --- Legende (unten links auf der Zeichenflaeche, im PNG-Export) ---
@@ -2575,6 +2709,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     const _metaBtn = document.getElementById('metaBtn'); if (_metaBtn) _metaBtn.addEventListener('click', openSceneDialog);
     const _scOk = document.getElementById('sc-ok'); if (_scOk) _scOk.addEventListener('click', applyScene);
     const _scDeg = document.getElementById('scAspectDeg'); if (_scDeg) _scDeg.addEventListener('input', function () { const v = this.value; setAspectNeedle(v === '' ? null : parseFloat(v)); });
+    document.getElementById('scScaleOn').addEventListener('change', updateScaleField);
     const _csg = document.getElementById('coordSysGroup'); if (_csg) _csg.addEventListener('click', function (e) { const b = e.target.closest('.seg'); if (b) setCoordSys(b.dataset.cs); });
     buildAspectCompass();
 
@@ -2675,6 +2810,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     // --- SAVE FUNCTIONALITY (JSON) ---
     async function saveProject() {
         // 2026.09.0001 (ADR-0032): Speichern/Laden ist frei — kein Feature-Gate mehr.
+        syncDimensions(); // 2026.12.0001
         const now = new Date();
         const state = {
             metadata: {
@@ -2723,6 +2859,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             if (typeof o.color === 'string' && /^#?[0-9a-fA-F]{3,8}$/.test(o.color)) clean.color = o.color;
             if (o.type === 'text' || o.type === 'velocity' || o.type === 'bemassung') {
                 clean.text = (typeof o.text === 'string') ? o.text.slice(0, 500) : '';
+                if (o.type === 'bemassung') clean.auto = (o.auto === true); // 2026.12.0001: ältere Projekte -> Text bleibt wie eingetragen
             }
             if (o.type === 'sign') { // v135: Form + Beschriftung validieren
                 clean.shape = (SHAPE_KEYS.indexOf(o.shape) !== -1) ? o.shape : 'round';
@@ -2784,7 +2921,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     const AI_ADD_ASSET = { skier:'skiBlue', skier_straight:'skiBlue', skier_shoulder_front:'skiLeftShoulder', skier_shoulder_back:'skiRightShoulder', snowplow:'skiPlow', plow:'skiPlow', snowboarder:'boarder', sled:'sled', snowmobile:'snowmobile', groomer:'groomer', snowcat:'groomer', injured:'injured', tree:'tree', fence:'fence' };
     const AI_ADD_TYPE = { sign:'sign', text:'text', velocity:'velocity', dimension:'bemassung', line:'line', arrow:'arrow', vshape:'vshape', rect:'rect', box:'rect', embankment:'boeschung', boeschung:'boeschung', liftpole:'liftpole' };
     function aiFindTemplate(key) { key = String(key || '').toLowerCase(); if (AI_ADD_ASSET[key]) return TEMPLATES.find(t => t.assetKey === AI_ADD_ASSET[key]) || null; if (AI_ADD_TYPE[key]) return TEMPLATES.find(t => t.type === AI_ADD_TYPE[key]) || null; return null; }
-    function aiObjDTO(p) { const d = { id: p.id, type: p.type, x: Math.round(p.x + p.width / 2), y: Math.round(p.y + p.height / 2), width: Math.round(p.width), height: Math.round(p.height), rotation: Math.round(p.rotation) }; if (p.assetKey) d.assetKey = p.assetKey; if (p.color) d.color = p.color; if (p.text !== undefined) d.text = p.text; if (p.shape) d.shape = p.shape; d.label = getGermanLabel(p); return d; }
+    function aiObjDTO(p) { const d = { id: p.id, type: p.type, x: Math.round(p.x + p.width / 2), y: Math.round(p.y + p.height / 2), width: Math.round(p.width), height: Math.round(p.height), rotation: Math.round(p.rotation) }; if (p.assetKey) d.assetKey = p.assetKey; if (p.color) d.color = p.color; if (p.text !== undefined) d.text = p.text; if (p.shape) d.shape = p.shape; if (p.type === 'bemassung') { d.auto = p.auto === true; if (d.auto) d.width = p.width; } d.label = getGermanLabel(p); return d; }
 
     // Projekt-JSON (objects+scene) validiert übernehmen — genutzt von Datei-Import UND load_project
     function applyLoadedProject(data) {
@@ -2800,6 +2937,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
 
     function applyAiCommand(tool, args) {
         args = args || {};
+        syncDimensions(); // 2026.12.0001: Maßzahlen in list_objects/get_project aktuell
         try {
             switch (tool) {
                 case 'list_objects':
@@ -2822,7 +2960,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
                     obj.x = cx - w / 2; obj.y = cy - h / 2;
                     if (args.rotation !== undefined) obj.rotation = _numClamp(args.rotation, 0, -100000, 100000);
                     if (args.color !== undefined && isColorable(obj)) { const c = aiResolveColor(args.color); if (c) obj.color = c; }
-                    if (args.text !== undefined && (obj.type === 'text' || obj.type === 'velocity' || obj.type === 'bemassung' || obj.type === 'sign')) obj.text = String(args.text).slice(0, 500);
+                    if (args.text !== undefined && (obj.type === 'text' || obj.type === 'velocity' || obj.type === 'bemassung' || obj.type === 'sign')) { obj.text = String(args.text).slice(0, 500); if (obj.type === 'bemassung') obj.auto = false; }
                     if (args.shape !== undefined && obj.type === 'sign' && SHAPE_KEYS.indexOf(args.shape) !== -1) obj.shape = args.shape;
                     activeObjects.push(obj); checkBounds(obj); renderDock();
                     announce(t('a11yAdded') + ' ' + getGermanLabel(obj));
@@ -2853,6 +2991,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
                     const i = findObjById(args.id); if (i < 0) return { ok: false, error: 'ID nicht gefunden: ' + args.id };
                     const p = activeObjects[i]; if (!(p.type === 'text' || p.type === 'velocity' || p.type === 'bemassung' || p.type === 'sign')) return { ok: false, error: 'Objekt hat keinen Text' };
                     p.text = String(args.text == null ? '' : args.text).slice(0, 500);
+                    if (p.type === 'bemassung') p.auto = false; // 2026.12.0001: eigener Text
                     if (p.type === 'text') { ctx.font = 'bold ' + p.height + 'px Arial'; p.width = ctx.measureText(p.text).width + 20; }
                     return { ok: true, id: p.id };
                 }
@@ -2917,7 +3056,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     let undoStack = [], redoStack = [], _pendingHist = null, _histMax = 40;
     let _dirty = false, _autosaveTimer = null, _lastWheelHist = 0, _restorePayload = null;
     const LS_AUTOSAVE = 'skisim_autosave';
-    function _histSnapshot() { return JSON.stringify({ o: activeObjects, s: sceneMeta }); }
+    function _histSnapshot() { syncDimensions(); return JSON.stringify({ o: activeObjects, s: sceneMeta }); }
     function _histRestore(str) {
         let d; try { d = JSON.parse(str); } catch (e) { return; }
         activeObjects = Array.isArray(d.o) ? d.o : [];
@@ -2935,7 +3074,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     }
     function scheduleAutosave() {
         if (_autosaveTimer) return;
-        _autosaveTimer = setTimeout(function () { _autosaveTimer = null; try { localStorage.setItem(LS_AUTOSAVE, JSON.stringify({ o: activeObjects, s: sceneMeta, ts: Date.now() })); } catch (e) {} }, 1200);
+        _autosaveTimer = setTimeout(function () { _autosaveTimer = null; syncDimensions(); try { localStorage.setItem(LS_AUTOSAVE, JSON.stringify({ o: activeObjects, s: sceneMeta, ts: Date.now() })); } catch (e) {} }, 1200);
     }
     function markDirty() { _dirty = true; scheduleAutosave(); requestRender(); markEngaged(); } // 2026.07.0034: jede persistente Änderung -> neu zeichnen; 2026.09.0001: Nutzungszaehler
     function pushHistory() { undoStack.push(_histSnapshot()); if (undoStack.length > _histMax) undoStack.shift(); redoStack.length = 0; markDirty(); updateUndoRedoButtons(); }
@@ -3073,6 +3212,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     function requestRender(ms) { _renderUntil = Math.max(_renderUntil, performance.now() + (ms || 350)); }
     function renderFrame() {
         _renderCount++;
+        syncDimensions(); // 2026.12.0001: Maßzahlen aus Länge und Maßstab
         ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, CW, CH);
         let g = ctx.createRadialGradient(CW/2, CH/2, 100, CW/2, CH/2, CW);
         g.addColorStop(0, 'rgba(255,255,255,0.2)'); g.addColorStop(1, '#ebeff5'); ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
@@ -3092,6 +3232,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             ctx.save(); ctx.fillStyle = 'rgba(0,124,137,0.10)'; ctx.fillRect(rx, ry, rw, rh); ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5; ctx.strokeStyle = '#007C89'; ctx.strokeRect(rx, ry, rw, rh); ctx.restore();
         }
         drawSceneLegend(); // v138: Szenario-Legende (Ort/UTM/Exposition/Neigung)
+        drawScaleBar(); // 2026.12.0001: Maßstabsleiste (nach der Legende, braucht deren Lage)
         updateColorBar(); // v117: Farbleiste an Auswahl/Farbe anpassen
         updateShapeBar(); // v135: Formleiste (nur bei Schild)
     }
