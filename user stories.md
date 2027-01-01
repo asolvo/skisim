@@ -172,7 +172,6 @@ Format: *Als \<Rolle\> möchte ich \<Ziel\>, damit \<Nutzen\>.*
 
 ## Offen / Ideen (Backlog)
 
-- Skifahrer „Schulter vor/zurück" optisch deutlicher unterscheidbar.
 - Fangzaun-Farben an die Objekt-Palette angleichen.
 - KI-Fernsteuerung Stufe 2: Remote-Relay mit Pairing für Sprachsteuerung vom
   Smartphone (App am Desktop) — siehe ADR-0029.
