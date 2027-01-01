@@ -22,7 +22,8 @@ und Details (`#333`). SVGs bleiben skalierbar und (wo vorgesehen) einfärbbar.
 
 **Konkrete Überarbeitungen:**
 - **Verletzte Person:** klare Top-Down-Figur (Kopf, Rumpf, Arme, Beine) in Rot mit
-  weißem Notfall-Kreuz-Marker.
+  weißem Notfall-Kreuz-Marker. (Seit 2027.01.0002 neu gezeichnet und ohne Kreuz,
+  siehe Nachtrag unten.)
 - **Rodler:** als Top-Down-Grafik (Schlitten mit Kufen + sitzende Person mit
   Helm/Brille), konsistent zu den Skifahrern.
 - **Lila-Harmonisierung:** Snowboarder und Pflugfahrer nutzen denselben
@@ -51,7 +52,8 @@ und Details (`#333`). SVGs bleiben skalierbar und (wo vorgesehen) einfärbbar.
 
 ## Offen (aus dem Grafik-Review, noch nicht umgesetzt)
 
-- Skifahrer „Schulter vor/zurück" deutlicher unterscheidbar machen.
+- ~~Skifahrer „Schulter vor/zurück" deutlicher unterscheidbar machen.~~ Umgesetzt in
+  2027.01.0001, siehe Nachtrag unten.
 - Fangzaun-Farben an die Objekt-Palette angleichen (statt CSS-Namen/Alt-Rot).
 
 ## Nachtrag (2026.07.0024): zwei neue Objekte
@@ -87,3 +89,30 @@ Zusätzlich (2026.07.0026):
   (`FIGURES`: `jacket '#D9342B'` / `stroke '#A02A22'`, Standard **PistenBully-Rot**),
   **unbegrenzt** und **ohne Gast-Personenlimit** wie das Schneemobil. Einfärbbar sind
   nur Chassis und Kabine; Schild, Ketten, Scheiben, Transportfläche und Fräse fix.
+
+## Nachtrag (2027.01.0001): Schulterhaltungen deutlicher
+
+Die Skifahrer „Schulter vor" (`skiLeftShoulder`) und „Schulter zurück"
+(`skiRightShoulder`) waren nur rund 8° gedreht und im Dock kaum von „gerade" zu
+unterscheiden. Jetzt ist der Oberkörper um **28°** gedreht und etwas schmaler
+(Tiefe 28 statt rund 32). Die Brille bleibt bei **8°**, der Blick geht also
+weiter annähernd in Fahrtrichtung. „Vor" und „zurück" beziehen sich unverändert
+auf die **linke** Schulter; beide Grafiken sind exakte Spiegelbilder.
+
+- **Verworfen:** Brille ebenfalls um 28° gedreht (im Vergleich geprüft).
+- Jacken- und Konturfarbe (`#669966`/`#228B22`) bleiben gleich, damit die
+  Umfärbung nach ADR-0017 weiter greift.
+
+## Nachtrag (2027.01.0002): Verletzte Person neu gezeichnet
+
+Die verletzte Person (`injured`) hatte als einzige Figur keine Skibrille und wirkte
+mit gleichförmigen roten Gliedmaßen abstrakt. Jetzt liegt sie in verdrehter Haltung
+(ein Arm und ein Bein angewinkelt) mit Helm und Brille wie die anderen Figuren,
+roter Jacke, dunkler Hose (`#3f4650`), Handschuhen und Schuhen. Sie bleibt rot und
+nicht einfärbbar ([ADR-0020](0020-eisblau-standardfarbe-figuren.md)); die Größe
+bleibt 100 × 80.
+
+- **Kreuz entfällt:** Es sollte nur „Notfall" anzeigen, lässt sich aber als
+  Verletzungsstelle oder als Rettungskraft missverstehen. Das rote Kreuz auf weißem
+  Grund ist zudem ein geschütztes Zeichen.
+- **Verworfen:** ausgestreckte, ganz rote Figur (im Vergleich geprüft).

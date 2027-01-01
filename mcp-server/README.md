@@ -58,7 +58,7 @@ Für Claude Code: `claude mcp add skisim -- node "C:/…/mcp-server/index.js"`.
 | `move_object` / `rotate_object` / `scale_object` | Objekt verändern |
 | `set_color` / `set_text` | Farbe / Beschriftung setzen |
 | `delete_object` | Objekt entfernen |
-| `set_scene` | Szenario-Metadaten setzen |
+| `set_scene` | Szenario-Metadaten setzen, inkl. Maßstab (`pxPerM`) |
 | `get_screenshot` | Aktuelle Skizze als PNG |
 
 ## Sicherheit
