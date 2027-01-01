@@ -9,6 +9,7 @@
     - KI-Befehlskatalog applyAiCommand: add/move/set_color/get_project/delete + Validierung
     - Geschwindigkeits-Vektor: Eingabe auf 9999 km/h begrenzt, Breite passt sich an
     - sanitizeScene: Klammerung/Whitelist der Szenario-Metadaten
+    - Maßstab (ADR-0033): Maßzahl aus der Länge, Eingabe in Metern, Festlegen, alte Projekte
 
   Ausführen über den lokalen Static-Server, z. B.:
     http://localhost:8099/tests/logic.test.html
@@ -99,6 +100,37 @@
       const r = run("const s=sanitizeScene({name:'x'.repeat(500), slope:200, crossSlope:-5, coordSys:'weird', aspectDeg:400, visible:false}); return {nameLen:s.name.length, slope:s.slope, cross:s.crossSlope, coordSys:s.coordSys, aspect:Math.round(s.aspectDeg), visible:s.visible};");
       report('sanitizeScene: Werte geklammert/whitelisted', r.nameLen <= 120 && r.slope === 90 && r.cross === 0 && r.coordSys === 'utm' && r.aspect === 40 && r.visible === false, JSON.stringify(r));
     } catch (e) { report('sanitizeScene', false, String(e)); }
+
+    // 9) Maßstab (ADR-0033)
+    const dim = "activeObjects.length=0; lang='de'; sceneMeta=sanitizeScene({pxPerM:50}); const d=createObject(TEMPLATES.find(t=>t.type==='bemassung'),300,300); activeObjects.push(d); selectSingle(0); syncDimensions(); const inp=document.getElementById('editInput'), cal=document.getElementById('dimCal');";
+    try {
+      const r = run(dim + "const a=d.text; performZoom(d,1.1); syncDimensions(); return {a, b:d.text, w:Math.round(d.width)};");
+      report('Maßstab: Maßzahl folgt der Länge', r.a === '5,0 m' && r.b === '5,5 m' && r.w === 275, JSON.stringify(r));
+    } catch (e) { report('Maßstab: Länge', false, String(e)); }
+    try {
+      const r = run(dim + "openTextEditor(d); inp.value='7,25'; applyEdit(); syncDimensions(); const w=d.width, tx=d.text; undo(); syncDimensions(); return {w, tx, back:activeObjects[0].text};");
+      report('Maßstab: Eingabe 7,25 setzt die Linienlänge, Undo nimmt sie zurück', r.w === 362.5 && r.tx === '7,25 m' && r.back === '5,0 m', JSON.stringify(r));
+    } catch (e) { report('Maßstab: Eingabe', false, String(e)); }
+    try {
+      const r = run(dim + "openTextEditor(d); cal.checked=true; inp.value='10'; applyEdit(); syncDimensions(); return {w:d.width, tx:d.text, ppm:sceneMeta.pxPerM};");
+      report('Maßstab: Linie legt den Maßstab fest, Länge auf der Fläche bleibt', r.w === 250 && r.tx === '10,0 m' && r.ppm === 25, JSON.stringify(r));
+    } catch (e) { report('Maßstab: Festlegen', false, String(e)); }
+    try {
+      const r = run(dim + "const n=undoStack.length; const bad=[]; ['','0','-3','abc','9999','0,01'].forEach(v=>{ openTextEditor(d); inp.value=v; applyEdit(); bad.push(document.getElementById('editError').style.display==='block'); closeEdit(); }); return {bad, w:d.width, hist:undoStack.length-n};");
+      report('Maßstab: ungültige Längen werden abgelehnt und ändern nichts', r.bad.every(Boolean) && r.w === 250 && r.hist === 0, JSON.stringify(r));
+    } catch (e) { report('Maßstab: ungültig', false, String(e)); }
+    try {
+      const r = run(dim + "openTextEditor(d); setDimMode('text'); inp.value='ca. 5 m'; applyEdit(); addOrDuplicate(); performZoom(d,2); syncDimensions(); return activeObjects.map(o=>o.text);");
+      report('Maßstab: eigener Text bleibt, auch im Duplikat', r.join('|') === 'ca. 5 m|ca. 5 m', JSON.stringify(r));
+    } catch (e) { report('Maßstab: eigener Text', false, String(e)); }
+    try {
+      const r = run("applyLoadedProject({objects:[{type:'bemassung',text:'12 m',x:200,y:200,width:300,height:50,rotation:0},{type:'bemassung',text:'3 m',x:200,y:400,width:100,height:50,rotation:0}],scene:{name:'Alt'}}); syncDimensions(); const before=activeObjects.map(o=>o.text), ppm0=sceneMeta.pxPerM; openTextEditor(activeObjects[0]); setDimMode('auto'); const pre=document.getElementById('editInput').value; applyEdit(); syncDimensions(); return {before, ppm0, pre, ppm:sceneMeta.pxPerM, after:activeObjects.map(o=>o.text)};");
+      report('Altes Projekt: unverändert ohne Maßstab; Linie kann ihn festlegen, übrige Texte bleiben', r.before.join('|') === '12 m|3 m' && r.ppm0 === null && r.pre === '12,0' && r.ppm === 25 && r.after.join('|') === '12,0 m|3 m', JSON.stringify(r));
+    } catch (e) { report('Altes Projekt', false, String(e)); }
+    try {
+      const r = run(dim + "sceneMeta.pxPerM=33.7; openTextEditor(d); inp.value='7,25'; applyEdit(); const pr=JSON.parse(JSON.stringify(applyAiCommand('get_project',{}).project)); applyLoadedProject(pr); syncDimensions(); const rt=activeObjects[0].text; openSceneDialog(); applyScene(); return {rt, ppm:sceneMeta.pxPerM, s:[sanitizeScene({pxPerM:-1}).pxPerM, sanitizeScene({pxPerM:'x'}).pxPerM, sanitizeScene({pxPerM:1e9}).pxPerM]};");
+      report('Maßstab: Speichern/Laden und unveränderter Szenario-Dialog erhalten ihn exakt', r.rt === '7,25 m' && r.ppm === 33.7 && r.s[0] === null && r.s[1] === null && r.s[2] === 5000, JSON.stringify(r));
+    } catch (e) { report('Maßstab: Roundtrip', false, String(e)); }
 
     summary.textContent = (fail === 0)
       ? ('Alle ' + pass + ' Tests grün ✓')

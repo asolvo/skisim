@@ -22,6 +22,8 @@ Projekt exportiert.
   Böschung, Liftstütze.
 - **Annotation:** Linien, Pfeile, V-Form, Box/Hindernis, Textfelder,
   Geschwindigkeits-Vektor (km/h → m/s), Bemaßung mit konstanter Linienbreite.
+- **Maßstab:** Maßzahlen ergeben sich aus der Linienlänge; Länge in Metern eingeben oder
+  den Maßstab nach einer Linie festlegen. Maßstabsleiste auf der Fläche und im PNG-Export.
 - **Mehrfachauswahl:** Aufziehrechteck oder Umschalt+Klick, gemeinsames Verschieben/
   Löschen.
 - **Szenario-Metadaten & Legende:** Ort, Koordinaten (UTM/WGS84), Exposition

@@ -41,6 +41,8 @@ Format: *Als \<Rolle\> möchte ich \<Ziel\>, damit \<Nutzen\>.*
 - **Bemaßung:** Als Sachverständige:r möchte ich eine Maßlinie mit Beschriftung
   setzen, die sich beim Skalieren nur in der **Länge** ändert, um Abstände
   maßstabsgetreu einzutragen.
+- **Maßstab:** Als Sachverständige:r möchte ich einen Maßstab für die Skizze festlegen,
+  damit sich Maßzahlen aus der Linienlänge ergeben und zueinander passen.
 - **Geschwindigkeit:** Als Sachverständige:r möchte ich einen Geschwindigkeits-Pfeil
   mit km/h-Wert setzen (max. 9999 km/h), der m/s automatisch mit ausweist.
 - **Mehrere Instanzen:** Als Sachverständige:r möchte ich **jedes** Objekt beliebig
