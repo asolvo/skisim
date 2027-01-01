@@ -1,9 +1,14 @@
-<!-- Skisim 2027.01.0001 -->
+<!-- Skisim 2027.01.0002 -->
 <!-- Titel ohne Version, Import-Größenlimit, Release-Skript & Logik-Tests
 
 Apache V2 License
 2027-01-01
 Christian Klingler, asolvo
+
+Neu in 2027.01.0002 (Verletzte Person neu gezeichnet, Nachtrag zu ADR-0015):
+- Verletzte Person liegt in verdrehter Haltung: rote Jacke, dunkle Hose, Handschuhe, Schuhe
+  und Skibrille wie bei den anderen Figuren. Das rote Kreuz entfällt.
+- Gespeicherte Skizzen zeigen automatisch die neue Grafik; Größe und Lage bleiben gleich.
 
 Neu in 2027.01.0001 (Schulterhaltungen deutlicher, Nachtrag zu ADR-0015):
 - Skifahrer „Schulter vor" und „Schulter zurück": Oberkörper um 28° statt rund 8° gedreht
@@ -808,7 +813,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             </div>
         </div>
         <a href="https://alpinesicherheit.com/skisimulation/" target="_blank" class="modal-link">alpinesicherheit.com/skisim</a>
-        <div class="popup-version">2027.01.0001</div>
+        <div class="popup-version">2027.01.0002</div>
     </div>
 </div>
 
@@ -1110,7 +1115,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         importBadFormat: "Fehler: Ungültiges Dateiformat oder keine Objekte gefunden.", importReadError: "Fehler beim Lesen der Datei.", importTooLarge: "Datei zu groß (max. 5 MB).",
         canvasLabel: "Zeichenfläche der Unfallskizze. Mit Tab werden platzierte Objekte der Reihe nach ausgewählt.",
         a11yAdded: "Hinzugefügt:", a11yRemoved: "Entfernt:", a11ySelected: "Ausgewählt:", a11yNone: "Keine Auswahl", a11yImportOk: "Projekt geladen,", a11yObjects: "Objekte", a11ySelectedSuffix: "ausgewählt", closeDialog: "Schließen", a11ySaved: "Gespeichert:", fnDefault: "Skizze", fnPng: "PNG-Bild", fnJson: "Skisim-Projekt (JSON)",
-        shareNotSupported: "Teilen nicht unterstützt.", shareTitle: "Ski-Unfallskizze", shareText: "Erstellt mit Ski-Simulation 2027.01.0001",
+        shareNotSupported: "Teilen nicht unterstützt.", shareTitle: "Ski-Unfallskizze", shareText: "Erstellt mit Ski-Simulation 2027.01.0002",
         dockTitle: "Objekte", signLabel: "Schild", shape: "Form",
         tScene: "Szenario", scTitle: "Szenario", scName: "Ortsbezeichnung", scCoords: "Koordinaten", scUtm: "UTM-Koordinaten", scAspect: "Exposition", scDeg: "Grad", scSlope: "Neigung (°)", scCross: "Querneigung (°)", scDesc: "Beschreibung", scShow: "In Skizze anzeigen", scCopyright: "Copyright anzeigen", scApply: "Übernehmen", scScale: "Maßstab verwenden", scWidth: "Dargestellte Breite (m)", scPhEast: "Rechtswert", scPhNorth: "Hochwert", scPhLat: "Breite (Lat)", scPhLon: "Länge (Lon)", legUtm: "UTM", legAspect: "Exposition", legSlope: "Neigung", legCross: "Querneigung",
         objText: "Textfeld", objVelocity: "Geschwindigkeits-Vektor", objBemassung: "Bemaßung", objLine: "Linie", objArrow: "Pfeil", objVshape: "V-Form", objRect: "Box / Hindernis", objSign: "Schild",
@@ -1156,7 +1161,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         importBadFormat: "Error: invalid file format or no objects found.", importReadError: "Error reading the file.", importTooLarge: "File too large (max 5 MB).",
         canvasLabel: "Sketch canvas for the accident diagram. Press Tab to cycle through placed objects.",
         a11yAdded: "Added:", a11yRemoved: "Removed:", a11ySelected: "Selected:", a11yNone: "No selection", a11yImportOk: "Project loaded,", a11yObjects: "objects", a11ySelectedSuffix: "selected", closeDialog: "Close", a11ySaved: "Saved:", fnDefault: "Sketch", fnPng: "PNG image", fnJson: "Skisim project (JSON)",
-        shareNotSupported: "Sharing not supported.", shareTitle: "Ski accident sketch", shareText: "Created with Ski Simulation 2027.01.0001",
+        shareNotSupported: "Sharing not supported.", shareTitle: "Ski accident sketch", shareText: "Created with Ski Simulation 2027.01.0002",
         dockTitle: "Objects", signLabel: "Sign", shape: "Shape",
         tScene: "Scenario", scTitle: "Scenario", scName: "Location name", scCoords: "Coordinates", scUtm: "UTM coordinates", scAspect: "Aspect", scDeg: "Degrees", scSlope: "Slope (°)", scCross: "Cross-slope (°)", scDesc: "Description", scShow: "Show in sketch", scCopyright: "Show copyright", scApply: "Apply", scScale: "Use scale", scWidth: "Width shown (m)", scPhEast: "Easting", scPhNorth: "Northing", scPhLat: "Latitude", scPhLon: "Longitude", legUtm: "UTM", legAspect: "Aspect", legSlope: "Slope", legCross: "Cross-slope",
         objText: "Text field", objVelocity: "Velocity vector", objBemassung: "Dimension", objLine: "Line", objArrow: "Arrow", objVshape: "V-shape", objRect: "Box / obstacle", objSign: "Sign",
@@ -1593,8 +1598,8 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     // CUSTOM INKSCAPE SLED (Updated V78)
     const SVG_SLED = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(180 50 50)"><rect x="28" y="8" width="9" height="84" rx="4" fill="#8b5a2b"/><rect x="63" y="8" width="9" height="84" rx="4" fill="#8b5a2b"/><rect x="33" y="18" width="34" height="64" rx="6" fill="#a0522d"/><rect x="36" y="24" width="28" height="5" rx="2" fill="#8b5a2b"/><rect x="36" y="33" width="28" height="5" rx="2" fill="#8b5a2b"/><rect x="36" y="60" width="28" height="5" rx="2" fill="#8b5a2b"/><rect x="36" y="69" width="28" height="5" rx="2" fill="#8b5a2b"/><rect x="32" y="40" width="36" height="30" rx="13" fill="#e67e22" stroke="#c4621a" stroke-width="2"/><rect x="37" y="64" width="9" height="20" rx="4" fill="#e67e22"/><rect x="54" y="64" width="9" height="20" rx="4" fill="#e67e22"/><circle cx="50" cy="45" r="13" fill="#808080"/><rect x="40" y="39" width="20" height="9" rx="3" fill="#333"/><rect x="42" y="41" width="16" height="5" rx="2" fill="#87ceeb"/></g></svg>`);
 
-    // UPDATED SVG_INJURED (Custom Version 3 - Fixed Knee Sharpness & Aspect Ratio)
-    const SVG_INJURED_CUSTOM = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg width="100" height="80" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg"><path d="M64 34 L92 26" stroke="#d9534f" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M64 46 L90 57" stroke="#d9534f" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M41 30 L47 10" stroke="#d9534f" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M41 50 L49 70" stroke="#d9534f" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="30" y="28" width="40" height="24" rx="12" fill="#d9534f" stroke="#c9302c" stroke-width="2"/><circle cx="20" cy="40" r="12" fill="#808080" stroke="#666" stroke-width="2"/><rect x="43" y="33" width="14" height="14" rx="2" fill="#ffffff"/><rect x="48.5" y="35" width="3" height="10" fill="#d9534f"/><rect x="45" y="38.5" width="10" height="3" fill="#d9534f"/></svg>`);
+    // 2027.01.0002: Verletzte Person in verdrehter Haltung, ohne Kreuz (ADR-0015)
+    const SVG_INJURED_CUSTOM = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg width="100" height="80" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg"><path d="M60 34L76 20L90 33" stroke="#262b32" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M60 34L76 20L90 33" stroke="#3f4650" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M60 46L89 54" stroke="#262b32" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M60 46L89 54" stroke="#3f4650" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="87.5" y="29.5" width="9" height="13" rx="3.5" fill="#1a1a1a" transform="rotate(45 92 36)"/><rect x="88.5" y="48.5" width="9" height="13" rx="3.5" fill="#1a1a1a" transform="rotate(14 93 55)"/><path d="M36 29L25 14L38 8" stroke="#a82824" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M36 29L25 14L38 8" stroke="#d9534f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M36 51L52 67" stroke="#a82824" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M36 51L52 67" stroke="#d9534f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="41" cy="7" r="4.5" fill="#1a1a1a"/><circle cx="55" cy="70" r="4.5" fill="#1a1a1a"/><rect x="28" y="26" width="36" height="28" rx="11" fill="#d9534f" stroke="#a82824" stroke-width="2"/><g transform="rotate(-14 17 40)"><circle cx="17" cy="40" r="13" fill="#808080"/><rect x="13" y="29" width="10" height="22" rx="3" fill="#333"/><rect x="15" y="31" width="6" height="18" rx="2" fill="#87ceeb"/></g></svg>`);
 
     // NEW: SVG_SIGN (Round red sign with text "Schild", short post)
     const SVG_SIGN = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="47" y="66" width="6" height="32" fill="#666"/><path d="M50 18 L82 74 L18 74 Z" fill="#F2C200" stroke="#F2C200" stroke-width="6" stroke-linejoin="round"/><rect x="46.5" y="40" width="7" height="20" rx="3" fill="#1A1B1F"/><circle cx="50" cy="67" r="4" fill="#1A1B1F"/></svg>`);

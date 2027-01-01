@@ -22,7 +22,8 @@ und Details (`#333`). SVGs bleiben skalierbar und (wo vorgesehen) einfärbbar.
 
 **Konkrete Überarbeitungen:**
 - **Verletzte Person:** klare Top-Down-Figur (Kopf, Rumpf, Arme, Beine) in Rot mit
-  weißem Notfall-Kreuz-Marker.
+  weißem Notfall-Kreuz-Marker. (Seit 2027.01.0002 neu gezeichnet und ohne Kreuz,
+  siehe Nachtrag unten.)
 - **Rodler:** als Top-Down-Grafik (Schlitten mit Kufen + sitzende Person mit
   Helm/Brille), konsistent zu den Skifahrern.
 - **Lila-Harmonisierung:** Snowboarder und Pflugfahrer nutzen denselben
@@ -101,3 +102,17 @@ auf die **linke** Schulter; beide Grafiken sind exakte Spiegelbilder.
 - **Verworfen:** Brille ebenfalls um 28° gedreht (im Vergleich geprüft).
 - Jacken- und Konturfarbe (`#669966`/`#228B22`) bleiben gleich, damit die
   Umfärbung nach ADR-0017 weiter greift.
+
+## Nachtrag (2027.01.0002): Verletzte Person neu gezeichnet
+
+Die verletzte Person (`injured`) hatte als einzige Figur keine Skibrille und wirkte
+mit gleichförmigen roten Gliedmaßen abstrakt. Jetzt liegt sie in verdrehter Haltung
+(ein Arm und ein Bein angewinkelt) mit Helm und Brille wie die anderen Figuren,
+roter Jacke, dunkler Hose (`#3f4650`), Handschuhen und Schuhen. Sie bleibt rot und
+nicht einfärbbar ([ADR-0020](0020-eisblau-standardfarbe-figuren.md)); die Größe
+bleibt 100 × 80.
+
+- **Kreuz entfällt:** Es sollte nur „Notfall" anzeigen, lässt sich aber als
+  Verletzungsstelle oder als Rettungskraft missverstehen. Das rote Kreuz auf weißem
+  Grund ist zudem ein geschütztes Zeichen.
+- **Verworfen:** ausgestreckte, ganz rote Figur (im Vergleich geprüft).
