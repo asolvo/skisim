@@ -119,3 +119,14 @@ Automatisierung Vorleistung auf eine unbestätigte Annahme.
 - **Alles verschenken (Open Core), Monetarisierung über Schulung/Beratung:** bleibt eine
   ernsthafte Option, falls der Test negativ ausfällt — greift aber die heutigen
   Lizenzeinnahmen an und ist deshalb nicht der erste Versuch.
+
+## Nachtrag (2027.01.0001): kürzerer Kaufweg
+
+„Freischalten" führte nach dem Entwurfs-Export zum Eingabefeld für den Schlüssel, den
+Kaufinteressierte noch nicht haben; zur Anforderung ging es erst über einen Link darin.
+Jetzt öffnet **„Lizenz anfordern"** die Anforderungsseite direkt, **„Schlüssel eingeben"**
+ist ein eigener Knopf.
+
+**Folge für die Messung:** `upgrade_click` zählt nur noch „Lizenz anfordern". Bis
+2026.09.0001 enthielt die Zahl auch Personen, die nur einen vorhandenen Schlüssel eingeben
+wollten. Werte vor und nach dieser Version sind daher nicht direkt vergleichbar.

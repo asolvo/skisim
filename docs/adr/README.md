@@ -43,7 +43,7 @@ geänderte Entscheidungen erhalten einen neuen ADR, der den alten *ersetzt*.
 | [0032](0032-freemium-test-sauberer-export.md) | Freemium-Test — Werkzeug frei, sauberer Export kostenpflichtig | Akzeptiert (befristet) | 2026-09-07 |
 
 **Status der Umsetzung:** Umgesetzt & live — Cloudflare Worker deployed, 8 Lizenzen
-aktiv, Client aktuell **2026.09.0001** als `index.html` im Repo und via GitHub Pages online
+aktiv, Client aktuell **2027.01.0001** als `index.html` im Repo und via GitHub Pages online
 (https://asolvo.github.io/skisim/). Seit v107: Anzeige des Lizenz-Enddatums (v108),
 Gast-Gating & -Limit (v109/v110), In-App-Editor (v111), Objekt „Bemaßung" (v112),
 Responsive/Touch & Tastatur/A11y (v113–v115), Settings-Popup mit Theme & Sprache

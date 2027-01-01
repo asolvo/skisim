@@ -1,9 +1,15 @@
-<!-- Skisim 2026.09.0001 -->
+<!-- Skisim 2027.01.0001 -->
 <!-- Titel ohne Version, Import-Größenlimit, Release-Skript & Logik-Tests
 
 Apache V2 License
-2026-09-07
+2027-01-01
 Christian Klingler, asolvo
+
+Neu in 2027.01.0001 (Kürzerer Kaufweg, ADR-0032):
+- Der Hinweis nach einem Entwurfs-Export führt mit "Lizenz anfordern" direkt zur
+  Anforderungsseite (bisher erst über das Lizenz-Popup und den Link darin). Wer schon
+  einen Schlüssel hat, kommt über "Schlüssel eingeben" zum Eingabefeld.
+- upgrade_click zählt damit nur noch den Weg zur Anforderung, nicht mehr die Schlüsseleingabe.
 
 Neu in 2026.09.0001 (Freemium-Test: Werkzeug frei, sauberer Export kostet, ADR-0032):
 - Das Gast-Limit (bisher nur 1 Personen-Figur) ist ersatzlos entfallen — Objekte sind
@@ -640,6 +646,9 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             min-width: 100px; font-size: 14px;
         }
         .btn-primary:hover { background-color: var(--md-primary-hover); }
+        a.btn-primary { display: inline-block; box-sizing: border-box; text-align: center; text-decoration: none; }
+        #upgradeModal .login-actions { flex-wrap: wrap; }
+        #upgradeModal .btn-secondary { padding-left: 12px; padding-right: 12px; }
         .btn-primary:disabled { background-color: var(--md-outline-variant); color: var(--md-on-surface-variant); cursor: not-allowed; }
 
         /* MD3 Text Button */
@@ -794,7 +803,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             </div>
         </div>
         <a href="https://alpinesicherheit.com/skisimulation/" target="_blank" class="modal-link">alpinesicherheit.com/skisim</a>
-        <div class="popup-version">2026.09.0001</div>
+        <div class="popup-version">2027.01.0001</div>
     </div>
 </div>
 
@@ -810,7 +819,8 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             </ul>
             <div class="login-actions">
                 <button class="btn-secondary" id="up-later" onclick="closeModal('upgradeModal')">Später</button>
-                <button class="btn-primary" id="up-cta">Freischalten</button>
+                <button class="btn-secondary" id="up-key">Schlüssel eingeben</button>
+                <a class="btn-primary" id="up-cta" href="https://alpinesicherheit.com/skisim" target="_blank" rel="noopener">Lizenz anfordern</a>
             </div>
         </div>
     </div>
@@ -1070,8 +1080,8 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         // 2026.09.0001 (ADR-0032): Werkzeug frei — bezahlt wird der saubere Export
         wmDraft: "ENTWURF", wmNote: "Entwurf – nicht zur Vorlage bei Gericht",
         tExportDraft: "Bild exportieren – Entwurf mit Wasserzeichen", tShareDraft: "Teilen – Entwurf mit Wasserzeichen",
-        upTitle: "Entwurf gespeichert", upText: "Die Datei trägt ein „ENTWURF“-Wasserzeichen. Für die saubere Fassung ohne Wasserzeichen eine Lizenz freischalten:",
-        upBlock: "10 Exporte – 39 €", upYear: "Jahreslizenz – 190 €", upLater: "Später", upCta: "Freischalten",
+        upTitle: "Entwurf gespeichert", upText: "Die Datei trägt ein „ENTWURF“-Wasserzeichen. Die saubere Fassung ohne Wasserzeichen gibt es mit Lizenz:",
+        upBlock: "10 Exporte – 39 €", upYear: "Jahreslizenz – 190 €", upLater: "Später", upKey: "Schlüssel eingeben", upCta: "Lizenz anfordern",
         lblStats: "Nutzungszähler", statsOn: "Ein", statsOff: "Aus",
         statsNote: "Zählt anonym vier Ereignisse (Start, Skizze, Export, Klick) — keine Inhalte, keine Kennungen, keine Cookies.",
         tExport: "Bild exportieren (PNG)", tSave: "Projekt speichern (JSON)", tShare: "Teilen", tImport: "Projekt laden (JSON)", tSettings: "Einstellungen", colorTitle: "Farbe ändern",
@@ -1079,7 +1089,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         importBadFormat: "Fehler: Ungültiges Dateiformat oder keine Objekte gefunden.", importReadError: "Fehler beim Lesen der Datei.", importTooLarge: "Datei zu groß (max. 5 MB).",
         canvasLabel: "Zeichenfläche der Unfallskizze. Mit Tab werden platzierte Objekte der Reihe nach ausgewählt.",
         a11yAdded: "Hinzugefügt:", a11yRemoved: "Entfernt:", a11ySelected: "Ausgewählt:", a11yNone: "Keine Auswahl", a11yImportOk: "Projekt geladen,", a11yObjects: "Objekte", a11ySelectedSuffix: "ausgewählt", closeDialog: "Schließen", a11ySaved: "Gespeichert:", fnDefault: "Skizze", fnPng: "PNG-Bild", fnJson: "Skisim-Projekt (JSON)",
-        shareNotSupported: "Teilen nicht unterstützt.", shareTitle: "Ski-Unfallskizze", shareText: "Erstellt mit Ski-Simulation 2026.09.0001",
+        shareNotSupported: "Teilen nicht unterstützt.", shareTitle: "Ski-Unfallskizze", shareText: "Erstellt mit Ski-Simulation 2027.01.0001",
         dockTitle: "Objekte", signLabel: "Schild", shape: "Form",
         tScene: "Szenario", scTitle: "Szenario", scName: "Ortsbezeichnung", scCoords: "Koordinaten", scUtm: "UTM-Koordinaten", scAspect: "Exposition", scDeg: "Grad", scSlope: "Neigung (°)", scCross: "Querneigung (°)", scDesc: "Beschreibung", scShow: "In Skizze anzeigen", scCopyright: "Copyright anzeigen", scApply: "Übernehmen", scPhEast: "Rechtswert", scPhNorth: "Hochwert", scPhLat: "Breite (Lat)", scPhLon: "Länge (Lon)", legUtm: "UTM", legAspect: "Exposition", legSlope: "Neigung", legCross: "Querneigung",
         objText: "Textfeld", objVelocity: "Geschwindigkeits-Vektor", objBemassung: "Bemaßung", objLine: "Linie", objArrow: "Pfeil", objVshape: "V-Form", objRect: "Box / Hindernis", objSign: "Schild",
@@ -1116,8 +1126,8 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         // 2026.09.0001 (ADR-0032): tool is free — the clean export is what you pay for
         wmDraft: "DRAFT", wmNote: "Draft – not for submission to court",
         tExportDraft: "Export image – draft with watermark", tShareDraft: "Share – draft with watermark",
-        upTitle: "Draft saved", upText: "The file carries a “DRAFT” watermark. Activate a license for the clean version without watermark:",
-        upBlock: "10 exports – €39", upYear: "Annual license – €190", upLater: "Later", upCta: "Activate",
+        upTitle: "Draft saved", upText: "The file carries a “DRAFT” watermark. A license gives you the clean version without watermark:",
+        upBlock: "10 exports – €39", upYear: "Annual license – €190", upLater: "Later", upKey: "Enter key", upCta: "Request a license",
         lblStats: "Usage counter", statsOn: "On", statsOff: "Off",
         statsNote: "Counts four anonymous events (start, sketch, export, click) — no content, no identifiers, no cookies.",
         tExport: "Export image (PNG)", tSave: "Save project (JSON)", tShare: "Share", tImport: "Load project (JSON)", tSettings: "Settings", colorTitle: "Change color",
@@ -1125,7 +1135,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         importBadFormat: "Error: invalid file format or no objects found.", importReadError: "Error reading the file.", importTooLarge: "File too large (max 5 MB).",
         canvasLabel: "Sketch canvas for the accident diagram. Press Tab to cycle through placed objects.",
         a11yAdded: "Added:", a11yRemoved: "Removed:", a11ySelected: "Selected:", a11yNone: "No selection", a11yImportOk: "Project loaded,", a11yObjects: "objects", a11ySelectedSuffix: "selected", closeDialog: "Close", a11ySaved: "Saved:", fnDefault: "Sketch", fnPng: "PNG image", fnJson: "Skisim project (JSON)",
-        shareNotSupported: "Sharing not supported.", shareTitle: "Ski accident sketch", shareText: "Created with Ski Simulation 2026.09.0001",
+        shareNotSupported: "Sharing not supported.", shareTitle: "Ski accident sketch", shareText: "Created with Ski Simulation 2027.01.0001",
         dockTitle: "Objects", signLabel: "Sign", shape: "Shape",
         tScene: "Scenario", scTitle: "Scenario", scName: "Location name", scCoords: "Coordinates", scUtm: "UTM coordinates", scAspect: "Aspect", scDeg: "Degrees", scSlope: "Slope (°)", scCross: "Cross-slope (°)", scDesc: "Description", scShow: "Show in sketch", scCopyright: "Show copyright", scApply: "Apply", scPhEast: "Easting", scPhNorth: "Northing", scPhLat: "Latitude", scPhLon: "Longitude", legUtm: "UTM", legAspect: "Aspect", legSlope: "Slope", legCross: "Cross-slope",
         objText: "Text field", objVelocity: "Velocity vector", objBemassung: "Dimension", objLine: "Line", objArrow: "Arrow", objVshape: "V-shape", objRect: "Box / obstacle", objSign: "Sign",
@@ -1223,7 +1233,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         setText('statsNote', t('statsNote')); setGroupSel('grpStats', statsEnabled ? 'on' : 'off');
         setText('up-title', t('upTitle')); setText('up-text', t('upText'));
         setText('up-block', t('upBlock')); setText('up-year', t('upYear'));
-        setText('up-later', t('upLater')); setText('up-cta', t('upCta'));
+        setText('up-later', t('upLater')); setText('up-key', t('upKey')); setText('up-cta', t('upCta'));
         setText('popupActivateBtn', t('activateLicense'));
         setText('lm-title', t('activateLicense')); setText('lm-label', t('enterKey'));
         const lmi = document.getElementById('lm-info'); if (lmi) lmi.innerHTML = t('lmInfo'); setText('lm-request-label', t('lmRequest'));
@@ -1435,7 +1445,9 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         const gs = document.getElementById("grpStats");
         if (gs) gs.addEventListener("click", function (e) { const b = e.target.closest(".seg"); if (b) setStatsEnabled(b.getAttribute("data-val") === 'on'); });
         const cta = document.getElementById("up-cta");
-        if (cta) cta.addEventListener("click", function () { ev('upgrade_click'); closeModal('upgradeModal'); openModal('licenseModal'); const k = document.getElementById('licenseKey'); if (k) k.focus(); });
+        if (cta) cta.addEventListener("click", function () { ev('upgrade_click'); closeModal('upgradeModal'); }); // 2027.01.0001: Link führt direkt zur Anforderung
+        const uk = document.getElementById("up-key");
+        if (uk) uk.addEventListener("click", function () { closeModal('upgradeModal'); openModal('licenseModal'); const k = document.getElementById('licenseKey'); if (k) k.focus(); });
     })();
     (function () { const ab = document.getElementById('aiToggleBtn'); if (ab) ab.addEventListener('click', aiToggle); })(); // 2026.07.0031: KI-Assistent verbinden/trennen
     // 2026.07.0032: Undo/Redo-Buttons + Restore-Dialog
