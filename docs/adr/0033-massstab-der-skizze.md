@@ -55,3 +55,16 @@ auffiel.
   still überschrieben.
 - **Neue Skizzen ohne Maßstab beginnen:** verworfen — die Zahl bliebe bis zum Einrichten
   so beliebig wie bisher.
+
+## Nachtrag (2027.01.0006): Beschriftung bleibt lesbar
+
+Die Zahl von Bemaßung und Geschwindigkeits-Vektor drehte sich mit und stand bei einem
+Pfeil nach links auf dem Kopf. Jetzt wird sie an ihrer Stelle um 180° gedreht, sobald das
+Objekt zwischen 90° und 270° steht. Senkrecht liest sie sich immer von unten nach oben,
+wie in technischen Zeichnungen üblich.
+
+- Die Zahl bleibt auf ihrer Seite der Linie. So ändert sich in gespeicherten Skizzen nur
+  die Leserichtung, und die Seite lässt sich weiter über die Drehung wählen.
+- Textfeld und Schild drehen sich unverändert mit, ihre Drehung ist gewollt.
+- **Verworfen:** Zahl immer über der Linie; in gespeicherten Skizzen könnte sie dadurch
+  auf ein anderes Objekt springen.

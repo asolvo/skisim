@@ -53,3 +53,10 @@ Die Schild-Standardvorlage (und das Dock-Symbol) ist ein **gelbes Dreieck** mit
   konfigurierbares Objekt ist schlanker.
 - **Nur feste Symbole ohne freien Text:** verworfen — Beschriftung wird für
   Gutachten gebraucht.
+
+## Nachtrag (2027.01.0006): Rufzeichen in Dock-Größe
+
+Das „!" wurde wie jede Beschriftung in die Textbox eingepasst und war im Dreieck nur
+wenige Pixel hoch. Steht auf dem Schild nur „!", wird es jetzt als Zeichen in den
+Proportionen der Dock-Vorschau gezeichnet, in allen fünf Formen. Jede andere Beschriftung
+wird unverändert eingepasst.

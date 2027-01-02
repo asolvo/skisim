@@ -1,9 +1,16 @@
-<!-- Skisim 2027.01.0005 -->
+<!-- Skisim 2027.01.0006 -->
 <!-- Titel ohne Version, Import-Größenlimit, Release-Skript & Logik-Tests
 
 Apache V2 License
 2027-01-02
 Christian Klingler, asolvo
+
+Neu in 2027.01.0006 (Beschriftung und Warnschild lesbarer, Nachträge zu ADR-0033 und ADR-0023):
+- Die Zahlen von Bemaßung und Geschwindigkeits-Vektor stehen beim Drehen nicht mehr auf dem
+  Kopf; senkrecht liest man sie immer von unten nach oben.
+- Das Rufzeichen am Schild ist so groß wie in der Dock-Vorschau. Andere Beschriftungen
+  bleiben unverändert.
+- Gilt automatisch auch für gespeicherte Skizzen; Größe und Lage der Objekte bleiben gleich.
 
 Neu in 2027.01.0005 (Mehrzeilige Texteingabe, ADR-0034):
 - Textfeld und Schild werden in einem Eingabefeld mit 5 Zeilen bearbeitet; längerer Text
@@ -837,7 +844,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             </div>
         </div>
         <a href="https://alpinesicherheit.com/skisimulation/" target="_blank" class="modal-link">alpinesicherheit.com/skisim</a>
-        <div class="popup-version">2027.01.0005</div>
+        <div class="popup-version">2027.01.0006</div>
     </div>
 </div>
 
@@ -1141,7 +1148,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         importBadFormat: "Fehler: Ungültiges Dateiformat oder keine Objekte gefunden.", importReadError: "Fehler beim Lesen der Datei.", importTooLarge: "Datei zu groß (max. 5 MB).",
         canvasLabel: "Zeichenfläche der Unfallskizze. Mit Tab werden platzierte Objekte der Reihe nach ausgewählt.",
         a11yAdded: "Hinzugefügt:", a11yRemoved: "Entfernt:", a11ySelected: "Ausgewählt:", a11yNone: "Keine Auswahl", a11yImportOk: "Projekt geladen,", a11yObjects: "Objekte", a11ySelectedSuffix: "ausgewählt", closeDialog: "Schließen", a11ySaved: "Gespeichert:", fnDefault: "Skizze", fnPng: "PNG-Bild", fnJson: "Skisim-Projekt (JSON)",
-        shareNotSupported: "Teilen nicht unterstützt.", shareTitle: "Ski-Unfallskizze", shareText: "Erstellt mit Ski-Simulation 2027.01.0005",
+        shareNotSupported: "Teilen nicht unterstützt.", shareTitle: "Ski-Unfallskizze", shareText: "Erstellt mit Ski-Simulation 2027.01.0006",
         dockTitle: "Objekte", signLabel: "Schild", shape: "Form",
         tScene: "Szenario", scTitle: "Szenario", scName: "Ortsbezeichnung", scCoords: "Koordinaten", scUtm: "UTM-Koordinaten", scAspect: "Exposition", scDeg: "Grad", scSlope: "Neigung (°)", scCross: "Querneigung (°)", scDesc: "Beschreibung", scShow: "In Skizze anzeigen", scCopyright: "Copyright anzeigen", scApply: "Übernehmen", scScale: "Maßstab verwenden", scWidth: "Dargestellte Breite (m)", scPhEast: "Rechtswert", scPhNorth: "Hochwert", scPhLat: "Breite (Lat)", scPhLon: "Länge (Lon)", legUtm: "UTM", legAspect: "Exposition", legSlope: "Neigung", legCross: "Querneigung",
         objText: "Textfeld", objVelocity: "Geschwindigkeits-Vektor", objBemassung: "Bemaßung", objLine: "Linie", objArrow: "Pfeil", objVshape: "V-Form", objRect: "Box / Hindernis", objSign: "Schild",
@@ -1187,7 +1194,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         importBadFormat: "Error: invalid file format or no objects found.", importReadError: "Error reading the file.", importTooLarge: "File too large (max 5 MB).",
         canvasLabel: "Sketch canvas for the accident diagram. Press Tab to cycle through placed objects.",
         a11yAdded: "Added:", a11yRemoved: "Removed:", a11ySelected: "Selected:", a11yNone: "No selection", a11yImportOk: "Project loaded,", a11yObjects: "objects", a11ySelectedSuffix: "selected", closeDialog: "Close", a11ySaved: "Saved:", fnDefault: "Sketch", fnPng: "PNG image", fnJson: "Skisim project (JSON)",
-        shareNotSupported: "Sharing not supported.", shareTitle: "Ski accident sketch", shareText: "Created with Ski Simulation 2027.01.0005",
+        shareNotSupported: "Sharing not supported.", shareTitle: "Ski accident sketch", shareText: "Created with Ski Simulation 2027.01.0006",
         dockTitle: "Objects", signLabel: "Sign", shape: "Shape",
         tScene: "Scenario", scTitle: "Scenario", scName: "Location name", scCoords: "Coordinates", scUtm: "UTM coordinates", scAspect: "Aspect", scDeg: "Degrees", scSlope: "Slope (°)", scCross: "Cross-slope (°)", scDesc: "Description", scShow: "Show in sketch", scCopyright: "Show copyright", scApply: "Apply", scScale: "Use scale", scWidth: "Width shown (m)", scPhEast: "Easting", scPhNorth: "Northing", scPhLat: "Latitude", scPhLon: "Longitude", legUtm: "UTM", legAspect: "Aspect", legSlope: "Slope", legCross: "Cross-slope",
         objText: "Text field", objVelocity: "Velocity vector", objBemassung: "Dimension", objLine: "Line", objArrow: "Arrow", objVshape: "V-shape", objRect: "Box / obstacle", objSign: "Sign",
@@ -2489,6 +2496,13 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     }
 
     // v136: Schild-Beschriftung — mehrzeilig (\n), an Textbox angepasst, zentriert
+    // 2027.01.0006: „!" als gezeichnetes Zeichen in den Proportionen der Dock-Vorschau (SVG_SIGN)
+    function drawSignMark(cy, h, color) {
+        const w = h * 0.225, top = cy - h / 2;
+        ctx.fillStyle = color;
+        roundRectPath(ctx, -w / 2, top, w, h * 0.645, w * 0.43); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, top + h * 0.871, h * 0.129, 0, Math.PI * 2); ctx.fill();
+    }
     function drawSignLabel(rawText, cyText, maxW, maxH, color) {
         const raw = (rawText !== undefined && rawText !== null) ? String(rawText) : '';
         if (raw === '') return;
@@ -3235,6 +3249,15 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         if (moved) requestRender(120);
     }
 
+    // 2027.01.0006: Beschriftung von Bemaßung und Vektor an ihrer Stelle um 180° drehen, sobald sie sonst
+    // auf dem Kopf stünde. Senkrecht liest sie sich immer von unten nach oben (wie in technischen Zeichnungen).
+    function labelUpsideDown(rotation) { const r = normDeg(rotation); return r > 89.5 && r < 269.5; }
+    function drawObjectLabel(p, y, font, color) {
+        const flip = labelUpsideDown(p.rotation);
+        ctx.save(); ctx.translate(0, y); if (flip) ctx.rotate(Math.PI);
+        ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = flip ? 'top' : 'bottom';
+        ctx.fillText(p.text, 0, 0); ctx.restore();
+    }
     function drawObject(p) {
         ctx.save(); ctx.translate(p.x + p.width/2, p.y + p.height/2); ctx.rotate(p.rotation * Math.PI / 180);
         if (p.type === 'sprite') { const img = isFigure(p) ? getColoredSprite(p.assetKey, p.color) : ASSETS[p.assetKey]; try { if (img && img.complete) ctx.drawImage(img, -p.width/2, -p.height/2, p.width, p.height); } catch(e){} } 
@@ -3256,7 +3279,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             ctx.fillStyle = '#E6E6E6'; ctx.beginPath(); ctx.arc(0, 0, r * 0.6, 0, Math.PI * 2); ctx.fill(); // helles Grau innen
         }
         else if (p.type === 'arrow') { const headLen = p.width * 0.2; const bodyH = p.height * 0.2; ctx.fillStyle = p.color; ctx.strokeStyle = p.color; ctx.lineWidth = bodyH; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-p.width/2, 0); ctx.lineTo(p.width/2 - headLen, 0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.width/2, 0); ctx.lineTo(p.width/2 - headLen, -p.height/2); ctx.lineTo(p.width/2 - headLen, p.height/2); ctx.fill(); }
-        else if (p.type === 'velocity') { const headLen = p.width * 0.15; ctx.fillStyle = p.color; ctx.strokeStyle = p.color; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-p.width/2, 0); ctx.lineTo(p.width/2 - headLen, 0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.width/2, 0); ctx.lineTo(p.width/2 - headLen, -8); ctx.lineTo(p.width/2 - headLen, 8); ctx.fill(); ctx.save(); ctx.translate(0, -15); ctx.font = 'bold 14px Arial'; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(p.text, 0, 0); ctx.restore(); }
+        else if (p.type === 'velocity') { const headLen = p.width * 0.15; ctx.fillStyle = p.color; ctx.strokeStyle = p.color; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-p.width/2, 0); ctx.lineTo(p.width/2 - headLen, 0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.width/2, 0); ctx.lineTo(p.width/2 - headLen, -8); ctx.lineTo(p.width/2 - headLen, 8); ctx.fill(); drawObjectLabel(p, -15, 'bold 14px Arial', '#000'); }
         else if (p.type === 'bemassung') {
             const w = p.width, h = p.height;
             const wit = h * 0.42;                          // Maßhilfslinien-Halbhöhe
@@ -3267,14 +3290,14 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             ctx.beginPath(); ctx.moveTo(-w/2, -wit); ctx.lineTo(-w/2, wit); ctx.moveTo(w/2, -wit); ctx.lineTo(w/2, wit); ctx.stroke(); // Maßhilfslinien
             ctx.beginPath(); ctx.moveTo(-w/2, 0); ctx.lineTo(-w/2 + arrow, -ah); ctx.lineTo(-w/2 + arrow, ah); ctx.closePath(); ctx.fill(); // Pfeil links
             ctx.beginPath(); ctx.moveTo(w/2, 0); ctx.lineTo(w/2 - arrow, -ah); ctx.lineTo(w/2 - arrow, ah); ctx.closePath(); ctx.fill();   // Pfeil rechts
-            ctx.save(); ctx.translate(0, -wit - 3); ctx.font = 'bold ' + Math.round(h * 0.34) + 'px Arial'; ctx.fillStyle = '#1A1B1F'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(p.text, 0, 0); ctx.restore(); // Maßzahl
+            drawObjectLabel(p, -wit - 3, 'bold ' + Math.round(h * 0.34) + 'px Arial', '#1A1B1F'); // Maßzahl
         }
         else if (p.type === 'sign') {
             // v136: Schild in vier Formen, ohne Rand, abgerundet, Pfosten ohne Abstand, mehrzeilig
             const w = p.width, h = p.height;
             const shape = p.shape || 'round';
             const cy = -h * 0.08;                       // Mittelpunkt der Schildflaeche
-            let faceBottom, tbW, tbH, tbY;              // Unterkante + Textbox (Breite/Hoehe/MittigY)
+            let faceBottom, tbW, tbH, tbY, markH;              // Unterkante + Textbox (Breite/Hoehe/MittigY)
             // Pfosten zuerst zeichnen -> wird von der Schildflaeche ueberdeckt -> kein Abstand
             const postW = w * 0.06;
             ctx.fillStyle = '#666666';
@@ -3284,26 +3307,27 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             if (shape === 'square') {
                 const s = Math.min(w, h) * 0.62;
                 roundRectPath(ctx, -s / 2, cy - s / 2, s, s, s * 0.12); ctx.fill();
-                faceBottom = cy + s / 2; tbW = s * 0.82; tbH = s * 0.82; tbY = cy;
+                faceBottom = cy + s / 2; tbW = s * 0.82; tbH = s * 0.82; tbY = cy; markH = s * 0.6;
             } else if (shape === 'rect') {
                 const rw = w * 0.84, rh = h * 0.50;
                 roundRectPath(ctx, -rw / 2, cy - rh / 2, rw, rh, rh * 0.16); ctx.fill();
-                faceBottom = cy + rh / 2; tbW = rw * 0.86; tbH = rh * 0.78; tbY = cy;
+                faceBottom = cy + rh / 2; tbW = rw * 0.86; tbH = rh * 0.78; tbY = cy; markH = rh * 0.7;
             } else if (shape === 'triangle') {
                 const tw = w * 0.84, th = h * 0.72;
                 const top = cy - th / 2, bot = cy + th / 2;
                 roundedTriPath(ctx, top, bot, tw, Math.min(tw, th) * 0.09); ctx.fill();
-                faceBottom = bot; tbW = tw * 0.44; tbH = th * 0.30; tbY = top + th * 0.68;
+                faceBottom = bot; tbW = tw * 0.44; tbH = th * 0.30; tbY = top + th * 0.68; markH = th * 0.48;
             } else if (shape === 'diamond') {
                 const d = Math.min(w, h) * 0.70;        // Diagonale (Raute wie Skiroute)
                 roundedPolyPath(ctx, [[0, cy - d / 2], [d / 2, cy], [0, cy + d / 2], [-d / 2, cy]], d * 0.10); ctx.fill();
-                faceBottom = cy + d / 2; tbW = d * 0.52; tbH = d * 0.52; tbY = cy;
+                faceBottom = cy + d / 2; tbW = d * 0.52; tbH = d * 0.52; tbY = cy; markH = d * 0.5;
             } else { // round
                 const r = Math.min(w, h) * 0.34;
                 ctx.beginPath(); ctx.arc(0, cy, r, 0, Math.PI * 2); ctx.fill();
-                faceBottom = cy + r; tbW = r * 1.4; tbH = r * 1.4; tbY = cy;
+                faceBottom = cy + r; tbW = r * 1.4; tbH = r * 1.4; tbY = cy; markH = r * 1.15;
             }
-            drawSignLabel(p.text, tbY, tbW, tbH, signTextColor(p.color));
+            if (String(p.text).trim() === '!') drawSignMark(tbY, markH, signTextColor(p.color));
+            else drawSignLabel(p.text, tbY, tbW, tbH, signTextColor(p.color));
         }
         ctx.restore(); 
     }
