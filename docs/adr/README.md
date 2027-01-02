@@ -42,9 +42,10 @@ geänderte Entscheidungen erhalten einen neuen ADR, der den alten *ersetzt*.
 | [0031](0031-pwa-installierbar-offline.md) | Installierbare PWA + echtes Offline (Font-Inlining, versions-gekoppelter Service Worker) | Akzeptiert | 2026-07-28 |
 | [0032](0032-freemium-test-sauberer-export.md) | Freemium-Test — Werkzeug frei, sauberer Export kostenpflichtig | Akzeptiert (befristet) | 2026-09-07 |
 | [0033](0033-massstab-der-skizze.md) | Maßstab für die Skizze, Maßzahlen aus der Länge | Vorgeschlagen | 2026-12-31 |
+| [0034](0034-mehrzeiliges-textfeld.md) | Textfeld mit mehrzeiligem Fließtext | Vorgeschlagen | 2027-01-02 |
 
 **Status der Umsetzung:** Umgesetzt & live — Cloudflare Worker deployed, 8 Lizenzen
-aktiv, Client aktuell **2027.01.0004** als `index.html` im Repo und via GitHub Pages online
+aktiv, Client aktuell **2027.01.0005** als `index.html` im Repo und via GitHub Pages online
 (https://asolvo.github.io/skisim/). Seit v107: Anzeige des Lizenz-Enddatums (v108),
 Gast-Gating & -Limit (v109/v110), In-App-Editor (v111), Objekt „Bemaßung" (v112),
 Responsive/Touch & Tastatur/A11y (v113–v115), Settings-Popup mit Theme & Sprache
@@ -87,5 +88,6 @@ Maßstabsleiste (2026.12.0001, ADR-0033), Schulterhaltungen der Skifahrer deutli
 (2027.01.0001, Nachtrag zu ADR-0015), verletzte Person neu gezeichnet, ohne Kreuz
 (2027.01.0002, Nachtrag zu ADR-0015), kürzerer Kaufweg nach dem
 Entwurfs-Export (2027.01.0003, Nachtrag zu ADR-0032), Baum als Fichte von oben
-(2027.01.0004, Nachtrag zu ADR-0015).
+(2027.01.0004, Nachtrag zu ADR-0015), Textfeld mit mehrzeiligem Fließtext
+(2027.01.0005, ADR-0034).
 Produktivauslieferung auf `alpinesicherheit.com` erfolgt später durch den Betreiber.
