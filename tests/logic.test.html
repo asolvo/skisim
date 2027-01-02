@@ -10,6 +10,7 @@
     - Geschwindigkeits-Vektor: Eingabe auf 9999 km/h begrenzt, Breite passt sich an
     - sanitizeScene: Klammerung/Whitelist der Szenario-Metadaten
     - Maßstab (ADR-0033): Maßzahl aus der Länge, Eingabe in Metern, Festlegen, alte Projekte
+    - Beschriftung steht beim Drehen nie auf dem Kopf; Rufzeichen am Schild füllt die Fläche
     - Textfeld (ADR-0034): Umbruch, Zoom, Speichern/Laden, alte Projekte, Schild, KI
 
   Ausführen über den lokalen Static-Server, z. B.:
@@ -132,6 +133,17 @@
       const r = run(dim + "sceneMeta.pxPerM=33.7; openTextEditor(d); inp.value='7,25'; applyEdit(); const pr=JSON.parse(JSON.stringify(applyAiCommand('get_project',{}).project)); applyLoadedProject(pr); syncDimensions(); const rt=activeObjects[0].text; openSceneDialog(); applyScene(); return {rt, ppm:sceneMeta.pxPerM, s:[sanitizeScene({pxPerM:-1}).pxPerM, sanitizeScene({pxPerM:'x'}).pxPerM, sanitizeScene({pxPerM:1e9}).pxPerM]};");
       report('Maßstab: Speichern/Laden und unveränderter Szenario-Dialog erhalten ihn exakt', r.rt === '7,25 m' && r.ppm === 33.7 && r.s[0] === null && r.s[1] === null && r.s[2] === 5000, JSON.stringify(r));
     } catch (e) { report('Maßstab: Roundtrip', false, String(e)); }
+
+    // 2027.01.0006: gezeichnete Ausrichtung der Beschriftung (aus der Canvas-Matrix) und Größe des Rufzeichens
+    try {
+      const r = run("const out={}; const orig=ctx.fillText; let ang=null; ctx.fillText=function(){ const m=ctx.getTransform(); ang=Math.round(Math.atan2(m.b,m.a)*180/Math.PI); }; try { ['bemassung','velocity'].forEach(ty=>{ const o=createObject(TEMPLATES.find(t=>t.type===ty),300,300); out[ty]=[0,45,90,135,180,225,270,315,-90,450].map(d=>{ o.rotation=d; drawObject(o); return ang===-180?180:ang; }); }); } finally { ctx.fillText=orig; } return out;");
+      const want = [0, 45, -90, -45, 0, 45, -90, -45, -90, -90].join();
+      report('Beschriftung von Bemaßung und Vektor steht in keiner Drehung auf dem Kopf', r.bemassung.join() === want && r.velocity.join() === want, JSON.stringify(r));
+    } catch (e) { report('Beschriftung drehen', false, String(e)); }
+    try {
+      const r = run("const w0=canvas.width, h0=canvas.height; canvas.width=canvas.height=80; const hs=['round','square','rect','triangle','diamond'].map(s=>{ const o=createObject(TEMPLATES.find(t=>t.type==='sign'),0,0); o.shape=s; o.color='#F2C200'; ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,80,80); drawObject(o); const d=ctx.getImageData(40,0,1,80).data; ctx.restore(); let n=0; for(let i=0;i<80;i++) if(d[i*4+3]>200&&d[i*4]<60) n++; return n; }); canvas.width=w0; canvas.height=h0; return hs;");
+      report('Schild: Rufzeichen ist in allen Formen gut sichtbar', r.length === 5 && r.every(n => n >= 18), JSON.stringify(r));
+    } catch (e) { report('Schild: Rufzeichen', false, String(e)); }
 
     // Mehrzeiliges Textfeld (ADR-0034)
     const txt = "activeObjects.length=0; const p=createObject(TEMPLATES.find(t=>t.type==='text'),300,300); activeObjects.push(p); selectSingle(0); const area=document.getElementById('editArea'); const put=(o,v)=>{ openTextEditor(o); area.value=v; applyEdit(); }; ";

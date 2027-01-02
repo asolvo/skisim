@@ -103,6 +103,12 @@ function drawSignLabel(rawText, cyText, maxW, maxH, color) {
   for (let i = 0; i < lines.length; i++) ctx.fillText(lines[i], 0, startY + i * lh);
 }
 
+function drawSignMark(cy, h, color) {
+  const w = h * 0.225, top = cy - h / 2; ctx.fillStyle = color;
+  roundRectPath(ctx, -w / 2, top, w, h * 0.645, w * 0.43); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, top + h * 0.871, h * 0.129, 0, Math.PI * 2); ctx.fill();
+}
+
 // --- drawObject-Vektorzweige 1:1 (nur die Vektortypen) ---
 function drawVector(p) {
   ctx.save(); ctx.translate(p.x + p.width / 2, p.y + p.height / 2); // rotation 0
@@ -116,15 +122,16 @@ function drawVector(p) {
   else if (p.type === 'velocity') { const headLen = p.width * 0.15; ctx.fillStyle = p.color; ctx.strokeStyle = p.color; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-p.width / 2, 0); ctx.lineTo(p.width / 2 - headLen, 0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.width / 2, 0); ctx.lineTo(p.width / 2 - headLen, -8); ctx.lineTo(p.width / 2 - headLen, 8); ctx.fill(); ctx.save(); ctx.translate(0, -15); ctx.font = 'bold 14px Arial'; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(p.text, 0, 0); ctx.restore(); }
   else if (p.type === 'bemassung') { const w = p.width, h = p.height; const wit = h * 0.42; const arrow = Math.min(h * 0.4, w * 0.45); const ah = h * 0.18; ctx.strokeStyle = p.color; ctx.fillStyle = p.color; ctx.lineWidth = Math.max(2, h / 16); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.lineTo(w / 2, 0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-w / 2, -wit); ctx.lineTo(-w / 2, wit); ctx.moveTo(w / 2, -wit); ctx.lineTo(w / 2, wit); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.lineTo(-w / 2 + arrow, -ah); ctx.lineTo(-w / 2 + arrow, ah); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2 - arrow, -ah); ctx.lineTo(w / 2 - arrow, ah); ctx.closePath(); ctx.fill(); ctx.save(); ctx.translate(0, -wit - 3); ctx.font = 'bold ' + Math.round(h * 0.34) + 'px Arial'; ctx.fillStyle = '#1A1B1F'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(p.text, 0, 0); ctx.restore(); }
   else if (p.type === 'sign') {
-    const w = p.width, h = p.height; const shape = p.shape || 'round'; const cy = -h * 0.08; let tbW, tbH, tbY;
+    const w = p.width, h = p.height; const shape = p.shape || 'round'; const cy = -h * 0.08; let tbW, tbH, tbY, markH;
     const postW = w * 0.06; ctx.fillStyle = '#666666'; ctx.fillRect(-postW / 2, cy, postW, h / 2 - cy);
     ctx.fillStyle = p.color; ctx.lineJoin = 'round';
-    if (shape === 'square') { const s = Math.min(w, h) * 0.62; roundRectPath(ctx, -s / 2, cy - s / 2, s, s, s * 0.12); ctx.fill(); tbW = s * 0.82; tbH = s * 0.82; tbY = cy; }
-    else if (shape === 'rect') { const rw = w * 0.84, rh = h * 0.50; roundRectPath(ctx, -rw / 2, cy - rh / 2, rw, rh, rh * 0.16); ctx.fill(); tbW = rw * 0.86; tbH = rh * 0.78; tbY = cy; }
-    else if (shape === 'triangle') { const tw = w * 0.84, th = h * 0.72; const top = cy - th / 2, bot = cy + th / 2; roundedTriPath(ctx, top, bot, tw, Math.min(tw, th) * 0.09); ctx.fill(); tbW = tw * 0.44; tbH = th * 0.30; tbY = top + th * 0.68; }
-    else if (shape === 'diamond') { const d = Math.min(w, h) * 0.70; roundedPolyPath(ctx, [[0, cy - d / 2], [d / 2, cy], [0, cy + d / 2], [-d / 2, cy]], d * 0.10); ctx.fill(); tbW = d * 0.52; tbH = d * 0.52; tbY = cy; }
-    else { const r = Math.min(w, h) * 0.34; ctx.beginPath(); ctx.arc(0, cy, r, 0, Math.PI * 2); ctx.fill(); tbW = r * 1.4; tbH = r * 1.4; tbY = cy; }
-    drawSignLabel(p.text, tbY, tbW, tbH, signTextColor(p.color));
+    if (shape === 'square') { const s = Math.min(w, h) * 0.62; roundRectPath(ctx, -s / 2, cy - s / 2, s, s, s * 0.12); ctx.fill(); tbW = s * 0.82; tbH = s * 0.82; tbY = cy; markH = s * 0.6; }
+    else if (shape === 'rect') { const rw = w * 0.84, rh = h * 0.50; roundRectPath(ctx, -rw / 2, cy - rh / 2, rw, rh, rh * 0.16); ctx.fill(); tbW = rw * 0.86; tbH = rh * 0.78; tbY = cy; markH = rh * 0.7; }
+    else if (shape === 'triangle') { const tw = w * 0.84, th = h * 0.72; const top = cy - th / 2, bot = cy + th / 2; roundedTriPath(ctx, top, bot, tw, Math.min(tw, th) * 0.09); ctx.fill(); tbW = tw * 0.44; tbH = th * 0.30; tbY = top + th * 0.68; markH = th * 0.48; }
+    else if (shape === 'diamond') { const d = Math.min(w, h) * 0.70; roundedPolyPath(ctx, [[0, cy - d / 2], [d / 2, cy], [0, cy + d / 2], [-d / 2, cy]], d * 0.10); ctx.fill(); tbW = d * 0.52; tbH = d * 0.52; tbY = cy; markH = d * 0.5; }
+    else { const r = Math.min(w, h) * 0.34; ctx.beginPath(); ctx.arc(0, cy, r, 0, Math.PI * 2); ctx.fill(); tbW = r * 1.4; tbH = r * 1.4; tbY = cy; markH = r * 1.15; }
+    if (String(p.text).trim() === '!') drawSignMark(tbY, markH, signTextColor(p.color));
+    else drawSignLabel(p.text, tbY, tbW, tbH, signTextColor(p.color));
   }
   ctx.restore();
 }
