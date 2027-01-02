@@ -1,9 +1,18 @@
-<!-- Skisim 2027.01.0004 -->
+<!-- Skisim 2027.01.0005 -->
 <!-- Titel ohne Version, Import-Größenlimit, Release-Skript & Logik-Tests
 
 Apache V2 License
 2027-01-02
 Christian Klingler, asolvo
+
+Neu in 2027.01.0005 (Mehrzeilige Texteingabe, ADR-0034):
+- Textfeld und Schild werden in einem Eingabefeld mit 5 Zeilen bearbeitet; längerer Text
+  scrollt. Enter oder OK übernimmt, Umschalt+Enter macht eine neue Zeile. Auf Touch-Geräten
+  macht Enter die neue Zeile, übernommen wird mit OK.
+- Textfelder erscheinen auf der Skizze mehrzeilig und linksbündig, lange Zeilen werden
+  automatisch umbrochen. Ein Textfeld fasst bis zu 1000 Zeichen (bisher gingen beim Laden
+  alle Zeichen nach dem 500. verloren).
+- Texte in gespeicherten Skizzen bleiben unverändert, bis sie bearbeitet werden.
 
 Neu in 2027.01.0004 (Baum realistischer, Nachtrag zu ADR-0015):
 - Der Baum ist jetzt eine Fichte von oben: einzelne, gezackte Äste in mehreren Etagen, die
@@ -649,6 +658,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         }
         .form-group input:focus { border-color: var(--md-primary); outline: none; box-shadow: 0 0 0 2px var(--md-primary); }
         .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--md-outline); border-radius: 8px; font-family: 'Roboto', sans-serif; font-size: 14px; box-sizing: border-box; background: var(--md-surface); color: var(--md-on-surface); resize: vertical; }
+        .form-group textarea#editArea { font-size: 16px; line-height: 24px; height: 142px; resize: none; overflow-y: auto; } /* 2027.01.0005: genau 5 Zeilen (5 × 24 + Innenabstand + Rahmen), darüber scrollen */
         .form-group textarea:focus { border-color: var(--md-primary); outline: none; box-shadow: 0 0 0 2px var(--md-primary); }
         /* 2026.07.0017: Platzhalter mit ausreichendem Kontrast (1.4.3) */
         .form-group input::placeholder, .form-group textarea::placeholder { color: #6B6B6B; opacity: 1; }
@@ -827,7 +837,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             </div>
         </div>
         <a href="https://alpinesicherheit.com/skisimulation/" target="_blank" class="modal-link">alpinesicherheit.com/skisim</a>
-        <div class="popup-version">2027.01.0004</div>
+        <div class="popup-version">2027.01.0005</div>
     </div>
 </div>
 
@@ -896,6 +906,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             <div class="form-group">
                 <label id="editLabel" for="editInput">Text ändern:</label>
                 <input type="text" id="editInput" autocomplete="off" aria-describedby="editError">
+                <textarea id="editArea" rows="5" style="display:none;"></textarea>
                 <div id="editError" class="error-msg" role="alert"></div>
             </div>
             <label id="dimCalRow" style="display:none; align-items:center; gap:8px; margin-bottom:15px; font-size:14px; color:var(--md-on-surface); cursor:pointer;">
@@ -989,7 +1000,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             <li><strong>Fokus:</strong> Klick auf leerem Bereich entfernt Fokus.</li>
             <li><strong>Mehrfachauswahl:</strong> Rechteck aufziehen; <span class="key-badge">Umschalt</span>+Klick ergänzt. Ausgewählte gemeinsam ziehen.</li>
             <li><strong>Touch:</strong> 2 Finger zum Zoomen & Drehen.</li>
-            <li><strong>Text/Vektor/Bemaßung:</strong> <span class="key-badge">Enter</span> oder <strong>Doppelklick</strong>.</li>
+            <li><strong>Text/Vektor/Bemaßung:</strong> <span class="key-badge">Enter</span> oder <strong>Doppelklick</strong>. Im Textfeld: <span class="key-badge">Umschalt+Enter</span> neue Zeile, <span class="key-badge">Enter</span> übernehmen.</li>
             <li><strong>Farbe:</strong> Taste <span class="key-badge">c</span> oder Farbleiste (bei Auswahl).</li>
             <li><strong>Hinzufügen:</strong> Taste <span class="key-badge">Einfg</span> (dupliziert Auswahl).</li>
             <li><strong>Löschen:</strong> Taste <span class="key-badge">Entf</span> oder zurück ins Dock ziehen.</li>
@@ -1115,7 +1126,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         lmInfo: "Zeichnen, Speichern und Laden sind <strong>kostenlos und unbegrenzt</strong>.<br>Ohne Lizenz tragen Bild-Export und Teilen ein „ENTWURF“-Wasserzeichen.<br>Mit Lizenz: sauberer PNG-Export ohne Wasserzeichen,<br>Teilen, Copyright-Zeile und KI-Fernsteuerung.", lmRequest: "Lizenz anfordern:",
         edit: "Bearbeiten", ok: "OK", color: "Farbe",
         guestStatus: "Gast (keine Lizenz)",
-        editText: "Text ändern:", editSpeed: "Geschwindigkeit in km/h:", editDim: "Maß / Beschriftung:", dimMode: "Maßzahl", dimAuto: "Aus Maßstab", dimText: "Eigener Text", dimLength: "Länge in Metern:", dimCal: "Maßstab der Skizze nach dieser Linie festlegen", errLength: "Bitte eine Länge größer als 0 eingeben.", errLengthRange: "Diese Länge passt beim aktuellen Maßstab nicht auf die Fläche. Möglich sind {min} bis {max}.", errScaleRange: "Dieser Maßstab liegt außerhalb des möglichen Bereichs.",
+        editText: "Text ändern:", editSign: "Beschriftung:", editSpeed: "Geschwindigkeit in km/h:", editDim: "Maß / Beschriftung:", dimMode: "Maßzahl", dimAuto: "Aus Maßstab", dimText: "Eigener Text", dimLength: "Länge in Metern:", dimCal: "Maßstab der Skizze nach dieser Linie festlegen", errLength: "Bitte eine Länge größer als 0 eingeben.", errLengthRange: "Diese Länge passt beim aktuellen Maßstab nicht auf die Fläche. Möglich sind {min} bis {max}.", errScaleRange: "Dieser Maßstab liegt außerhalb des möglichen Bereichs.",
         featNotIncluded: "Diese Funktion ist in deiner Lizenz nicht enthalten.", featNeedsLicense: "Diese Funktion benötigt eine aktive Lizenz.",
         errInvalidKey: "Schlüssel ungültig.", errRevoked: "Lizenz wurde widerrufen.", errExpired: "Lizenz ist abgelaufen.", errRate: "Zu viele Versuche. Bitte später erneut.", errMissing: "Bitte einen Schlüssel eingeben.", errServer: "Verbindungs-/Serverfehler", errVerify: "Token-Verifikation fehlgeschlagen.",
         // 2026.09.0001 (ADR-0032): Werkzeug frei — bezahlt wird der saubere Export
@@ -1130,7 +1141,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         importBadFormat: "Fehler: Ungültiges Dateiformat oder keine Objekte gefunden.", importReadError: "Fehler beim Lesen der Datei.", importTooLarge: "Datei zu groß (max. 5 MB).",
         canvasLabel: "Zeichenfläche der Unfallskizze. Mit Tab werden platzierte Objekte der Reihe nach ausgewählt.",
         a11yAdded: "Hinzugefügt:", a11yRemoved: "Entfernt:", a11ySelected: "Ausgewählt:", a11yNone: "Keine Auswahl", a11yImportOk: "Projekt geladen,", a11yObjects: "Objekte", a11ySelectedSuffix: "ausgewählt", closeDialog: "Schließen", a11ySaved: "Gespeichert:", fnDefault: "Skizze", fnPng: "PNG-Bild", fnJson: "Skisim-Projekt (JSON)",
-        shareNotSupported: "Teilen nicht unterstützt.", shareTitle: "Ski-Unfallskizze", shareText: "Erstellt mit Ski-Simulation 2027.01.0004",
+        shareNotSupported: "Teilen nicht unterstützt.", shareTitle: "Ski-Unfallskizze", shareText: "Erstellt mit Ski-Simulation 2027.01.0005",
         dockTitle: "Objekte", signLabel: "Schild", shape: "Form",
         tScene: "Szenario", scTitle: "Szenario", scName: "Ortsbezeichnung", scCoords: "Koordinaten", scUtm: "UTM-Koordinaten", scAspect: "Exposition", scDeg: "Grad", scSlope: "Neigung (°)", scCross: "Querneigung (°)", scDesc: "Beschreibung", scShow: "In Skizze anzeigen", scCopyright: "Copyright anzeigen", scApply: "Übernehmen", scScale: "Maßstab verwenden", scWidth: "Dargestellte Breite (m)", scPhEast: "Rechtswert", scPhNorth: "Hochwert", scPhLat: "Breite (Lat)", scPhLon: "Länge (Lon)", legUtm: "UTM", legAspect: "Exposition", legSlope: "Neigung", legCross: "Querneigung",
         objText: "Textfeld", objVelocity: "Geschwindigkeits-Vektor", objBemassung: "Bemaßung", objLine: "Linie", objArrow: "Pfeil", objVshape: "V-Form", objRect: "Box / Hindernis", objSign: "Schild",
@@ -1139,7 +1150,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             <li><strong>Fokus:</strong> Klick auf leerem Bereich entfernt Fokus.</li>
             <li><strong>Mehrfachauswahl:</strong> Rechteck aufziehen; <span class="key-badge">Umschalt</span>+Klick ergänzt. Ausgewählte gemeinsam ziehen.</li>
             <li><strong>Touch:</strong> 2 Finger zum Zoomen & Drehen.</li>
-            <li><strong>Text/Vektor/Bemaßung:</strong> <span class="key-badge">Enter</span> oder <strong>Doppelklick</strong>.</li>
+            <li><strong>Text/Vektor/Bemaßung:</strong> <span class="key-badge">Enter</span> oder <strong>Doppelklick</strong>. Im Textfeld: <span class="key-badge">Umschalt+Enter</span> neue Zeile, <span class="key-badge">Enter</span> übernehmen.</li>
             <li><strong>Farbe:</strong> Taste <span class="key-badge">c</span> oder Farbleiste (bei Auswahl).</li>
             <li><strong>Hinzufügen:</strong> Taste <span class="key-badge">Einfg</span> (dupliziert Auswahl).</li>
             <li><strong>Löschen:</strong> Taste <span class="key-badge">Entf</span> oder zurück ins Dock ziehen.</li>
@@ -1161,7 +1172,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         lmInfo: "Drawing, saving and loading are <strong>free and unlimited</strong>.<br>Without a license, image export and sharing carry a “DRAFT” watermark.<br>With a license: clean PNG export without watermark,<br>sharing, copyright line and AI remote control.", lmRequest: "Request a license:",
         edit: "Edit", ok: "OK", color: "Color",
         guestStatus: "Guest (no license)",
-        editText: "Change text:", editSpeed: "Speed in km/h:", editDim: "Measurement / label:", dimMode: "Measurement", dimAuto: "From scale", dimText: "Custom text", dimLength: "Length in metres:", dimCal: "Set the sketch scale from this line", errLength: "Please enter a length greater than 0.", errLengthRange: "This length does not fit the canvas at the current scale. Possible: {min} to {max}.", errScaleRange: "This scale is outside the possible range.",
+        editText: "Change text:", editSign: "Label:", editSpeed: "Speed in km/h:", editDim: "Measurement / label:", dimMode: "Measurement", dimAuto: "From scale", dimText: "Custom text", dimLength: "Length in metres:", dimCal: "Set the sketch scale from this line", errLength: "Please enter a length greater than 0.", errLengthRange: "This length does not fit the canvas at the current scale. Possible: {min} to {max}.", errScaleRange: "This scale is outside the possible range.",
         featNotIncluded: "This feature is not included in your license.", featNeedsLicense: "This feature requires an active license.",
         errInvalidKey: "Invalid key.", errRevoked: "License has been revoked.", errExpired: "License has expired.", errRate: "Too many attempts. Please try again later.", errMissing: "Please enter a key.", errServer: "Connection/server error", errVerify: "Token verification failed.",
         // 2026.09.0001 (ADR-0032): tool is free — the clean export is what you pay for
@@ -1176,7 +1187,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         importBadFormat: "Error: invalid file format or no objects found.", importReadError: "Error reading the file.", importTooLarge: "File too large (max 5 MB).",
         canvasLabel: "Sketch canvas for the accident diagram. Press Tab to cycle through placed objects.",
         a11yAdded: "Added:", a11yRemoved: "Removed:", a11ySelected: "Selected:", a11yNone: "No selection", a11yImportOk: "Project loaded,", a11yObjects: "objects", a11ySelectedSuffix: "selected", closeDialog: "Close", a11ySaved: "Saved:", fnDefault: "Sketch", fnPng: "PNG image", fnJson: "Skisim project (JSON)",
-        shareNotSupported: "Sharing not supported.", shareTitle: "Ski accident sketch", shareText: "Created with Ski Simulation 2027.01.0004",
+        shareNotSupported: "Sharing not supported.", shareTitle: "Ski accident sketch", shareText: "Created with Ski Simulation 2027.01.0005",
         dockTitle: "Objects", signLabel: "Sign", shape: "Shape",
         tScene: "Scenario", scTitle: "Scenario", scName: "Location name", scCoords: "Coordinates", scUtm: "UTM coordinates", scAspect: "Aspect", scDeg: "Degrees", scSlope: "Slope (°)", scCross: "Cross-slope (°)", scDesc: "Description", scShow: "Show in sketch", scCopyright: "Show copyright", scApply: "Apply", scScale: "Use scale", scWidth: "Width shown (m)", scPhEast: "Easting", scPhNorth: "Northing", scPhLat: "Latitude", scPhLon: "Longitude", legUtm: "UTM", legAspect: "Aspect", legSlope: "Slope", legCross: "Cross-slope",
         objText: "Text field", objVelocity: "Velocity vector", objBemassung: "Dimension", objLine: "Line", objArrow: "Arrow", objVshape: "V-shape", objRect: "Box / obstacle", objSign: "Sign",
@@ -1185,7 +1196,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             <li><strong>Focus:</strong> Click empty area to deselect.</li>
             <li><strong>Multi-select:</strong> drag a rectangle; <span class="key-badge">Shift</span>+click adds. Drag the selection together.</li>
             <li><strong>Touch:</strong> 2 fingers to zoom & rotate.</li>
-            <li><strong>Text/Vector/Dimension:</strong> <span class="key-badge">Enter</span> or <strong>double-click</strong>.</li>
+            <li><strong>Text/Vector/Dimension:</strong> <span class="key-badge">Enter</span> or <strong>double-click</strong>. In the text box: <span class="key-badge">Shift+Enter</span> new line, <span class="key-badge">Enter</span> apply.</li>
             <li><strong>Color:</strong> key <span class="key-badge">c</span> or color bar (when selected).</li>
             <li><strong>Add:</strong> key <span class="key-badge">Ins</span> (duplicates selection).</li>
             <li><strong>Delete:</strong> key <span class="key-badge">Del</span> or drag back to dock.</li>
@@ -1515,7 +1526,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         let tpl, nx, ny;
         if (activePlayerIndex !== -1 && activeObjects[activePlayerIndex]) {
             const src = activeObjects[activePlayerIndex];
-            tpl = { type: src.type, assetKey: src.assetKey, text: src.text, auto: src.auto === true, color: src.color, width: src.width, height: src.height, rotation: src.rotation, dockOrder: src.dockOrder };
+            tpl = { type: src.type, assetKey: src.assetKey, text: src.text, wrap: src.wrap, auto: src.auto === true, color: src.color, width: src.width, height: src.height, rotation: src.rotation, dockOrder: src.dockOrder };
             nx = src.x + 30; ny = src.y + 30;
         } else {
             tpl = TEMPLATES[0];
@@ -1827,6 +1838,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             if (tpl.color) obj.color = tpl.color; // v121: einfärbbare Figuren
         } else if(tpl.type === 'text' || tpl.type === 'velocity' || tpl.type === 'bemassung') {
             obj.text = tpl.text; obj.color = tpl.color;
+            if (tpl.type === 'text' && tpl.wrap) obj.wrap = tpl.wrap; // 2027.01.0005: Umbruchbreite (ADR-0034)
             if (tpl.type === 'bemassung') obj.auto = (tpl.auto !== undefined) ? tpl.auto : !!sceneMeta.pxPerM; // 2026.12.0001: Maßzahl aus dem Maßstab (ADR-0033)
         } else if(tpl.type === 'sign') {
             obj.color = tpl.color;
@@ -2073,21 +2085,31 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         if (!p || (p.type !== 'text' && p.type !== 'velocity' && p.type !== 'bemassung' && p.type !== 'sign')) return;
         editTarget = p; editMode = p.type;
         const label = document.getElementById('editLabel');
-        const input = document.getElementById('editInput');
+        // 2027.01.0005 (ADR-0034): Textfeld und Schild mehrzeilig, Zahl und Maß bleiben einzeilig
+        const multi = (p.type === 'text' || p.type === 'sign');
+        const input = document.getElementById(multi ? 'editArea' : 'editInput');
+        document.getElementById('editInput').style.display = multi ? 'none' : '';
+        document.getElementById('editArea').style.display = multi ? '' : 'none';
+        label.htmlFor = input.id;
         input.removeAttribute('inputmode'); showFieldError('editError', 'editInput', '');
         document.getElementById('dimModeGroup').style.display = (p.type === 'bemassung') ? 'flex' : 'none';
         document.getElementById('dimCalRow').style.display = 'none';
         if (p.type === 'bemassung') {
             setDimMode((p.auto && sceneMeta.pxPerM) ? 'auto' : 'text');
         } else if (p.type === 'velocity') {
-            label.innerText = 'Geschwindigkeit in km/h:';
+            label.innerText = t('editSpeed');
             input.type = 'number'; input.value = ''; input.min = '0'; input.max = '9999'; // 2026.07.0034: max. 4 Stellen (9999 km/h)
         } else {
-            label.innerText = (p.type === 'sign' ? 'Beschriftung (\\n = neue Zeile):' : 'Text ändern:');
-            input.type = 'text'; input.value = p.text || '';
+            label.innerText = t(p.type === 'sign' ? 'editSign' : 'editText');
+            input.maxLength = (p.type === 'text') ? TEXT_MAX : 500;
+            input.value = (p.type === 'sign') ? (p.text || '').replace(/\\n/g, '\n') : (p.text || ''); // früher als \n getippte Umbrüche echt zeigen
         }
         openModal('editModal');
-        setTimeout(function () { input.focus(); input.select(); }, 30);
+        setTimeout(function () {
+            input.focus();
+            if (multi && input.value.length > 40) { input.setSelectionRange(input.value.length, input.value.length); input.scrollTop = input.scrollHeight; } // Fließtext weiterschreiben statt versehentlich überschreiben
+            else input.select();
+        }, 30);
     }
     // 2026.12.0001 (ADR-0033): Bemaßung — Länge in Metern (aus dem Maßstab) oder eigener Text
     let dimMode = 'text', _dimInitial = '';
@@ -2138,13 +2160,12 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
 
     function applyEdit() {
         const input = document.getElementById('editInput');
-        const val = input.value;
+        const multi = (editMode === 'text' || editMode === 'sign');
+        const val = multi ? document.getElementById('editArea').value.replace(/\s+$/, '') : input.value; // leere Zeilen am Ende zählen nicht
         if (editTarget && editMode === 'bemassung' && dimMode === 'auto') { if (applyDimLength(editTarget, val.trim())) closeEdit(); return; }
         if (editTarget) pushHistory(); // 2026.07.0032
         if (editTarget && editMode === 'text') {
-            editTarget.text = val;
-            ctx.font = 'bold ' + editTarget.height + 'px Arial';
-            editTarget.width = ctx.measureText(val).width + 20;
+            setTextContent(editTarget, val); checkBounds(editTarget);
         } else if (editTarget && editMode === 'bemassung') {
             editTarget.text = val; editTarget.auto = false; // eigener Text, Länge bleibt unverändert
         } else if (editTarget && editMode === 'sign') {
@@ -2162,6 +2183,13 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     function closeEdit() { closeModal('editModal'); editTarget = null; editMode = null; }
     document.getElementById('editOkBtn').addEventListener('click', applyEdit);
     document.getElementById('editInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyEdit(); } });
+    document.getElementById('editArea').addEventListener('keydown', function (e) { // Enter = OK, Umschalt+Enter = neue Zeile
+        if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+        if (e.repeat) { e.preventDefault(); return; } // gehaltenes Enter vom Öffnen darf den Dialog nicht gleich wieder schließen
+        // Bildschirmtastaturen kennen kein Umschalt+Enter: dort macht Enter die neue Zeile, OK übernimmt
+        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && !e.ctrlKey && !e.metaKey) return;
+        e.preventDefault(); applyEdit();
+    });
 
     function getTouchDist(t1, t2) { return Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY); }
     function getTouchAngle(t1, t2) { return Math.atan2(t1.clientY - t2.clientY, t1.clientX - t2.clientX); }
@@ -2418,6 +2446,48 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
         c.arcTo(ax, ay, blx, bly, r);
         c.closePath();
     }
+    // 2027.01.0005 (ADR-0034): Textfeld mit Fließtext. p.height ist die Höhe des ganzen Blocks; die
+    // Schriftgröße folgt daraus (einzeilig: Höhe = Schriftgröße, wie bisher). p.wrap ist die größte
+    // Zeilenbreite in Schriftgrößen (em), damit Zoomen den Umbruch nicht ändert. Ohne p.wrap (ältere
+    // Skizzen) wird nur an echten Zeilenumbrüchen getrennt.
+    const TEXT_MAX = 1000, TEXT_LH = 1.25, TEXT_WRAP_EM = 20;
+    function wrapTextLine(line, maxW) { // misst mit der aktuell gesetzten ctx.font
+        const out = []; let cur = null;
+        line.split(' ').forEach(function (word) {
+            const test = (cur === null) ? word : cur + ' ' + word;
+            if (ctx.measureText(test).width <= maxW) { cur = test; return; }
+            if (cur !== null) out.push(cur);
+            while (word.length > 1 && ctx.measureText(word).width > maxW) { // überlanges Wort hart trennen
+                let n = 1; while (n < word.length && ctx.measureText(word.slice(0, n + 1)).width <= maxW) n++;
+                out.push(word.slice(0, n)); word = word.slice(n);
+            }
+            cur = word;
+        });
+        out.push(cur === null ? '' : cur);
+        return out;
+    }
+    function layoutText(p) {
+        ctx.save(); ctx.font = 'bold 100px Arial';
+        let lines = [], widest = 0;
+        String(p.text == null ? '' : p.text).split(/\r?\n/).forEach(function (l) { lines = lines.concat(p.wrap ? wrapTextLine(l, p.wrap * 100) : [l]); });
+        lines.forEach(function (l) { widest = Math.max(widest, ctx.measureText(l).width); });
+        ctx.restore();
+        const fs = p.height / (1 + (lines.length - 1) * TEXT_LH);
+        return { lines: lines, fs: fs, width: widest * fs / 100 };
+    }
+    function setTextContent(p, text) { // Schriftgröße bleibt, die Box passt sich dem Text an
+        const fs = layoutText(p).fs;
+        p.text = text;
+        if (!p.wrap) p.wrap = Math.max(4, Math.min(TEXT_WRAP_EM, (CW - 40) / fs)); // auf schmalen Bildschirmen früher umbrechen
+        p.height = fs * (1 + (layoutText(p).lines.length - 1) * TEXT_LH);
+        p.width = layoutText(p).width + 20;
+    }
+    function drawTextBlock(p) {
+        const l = layoutText(p), lh = l.fs * TEXT_LH;
+        ctx.font = 'bold ' + l.fs + 'px Arial'; ctx.fillStyle = p.color; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        l.lines.forEach(function (s, i) { ctx.fillText(s, -l.width / 2, (i - (l.lines.length - 1) / 2) * lh); });
+    }
+
     // v136: Schild-Beschriftung — mehrzeilig (\n), an Textbox angepasst, zentriert
     function drawSignLabel(rawText, cyText, maxW, maxH, color) {
         const raw = (rawText !== undefined && rawText !== null) ? String(rawText) : '';
@@ -2885,7 +2955,8 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             if (o.type === 'sprite') clean.assetKey = o.assetKey;
             if (typeof o.color === 'string' && /^#?[0-9a-fA-F]{3,8}$/.test(o.color)) clean.color = o.color;
             if (o.type === 'text' || o.type === 'velocity' || o.type === 'bemassung') {
-                clean.text = (typeof o.text === 'string') ? o.text.slice(0, 500) : '';
+                clean.text = (typeof o.text === 'string') ? o.text.slice(0, o.type === 'text' ? TEXT_MAX : 500) : '';
+                if (o.type === 'text' && typeof o.wrap === 'number' && isFinite(o.wrap)) clean.wrap = _numClamp(o.wrap, TEXT_WRAP_EM, 4, 100); // 2027.01.0005
                 if (o.type === 'bemassung') clean.auto = (o.auto === true); // 2026.12.0001: ältere Projekte -> Text bleibt wie eingetragen
             }
             if (o.type === 'sign') { // v135: Form + Beschriftung validieren
@@ -2948,7 +3019,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     const AI_ADD_ASSET = { skier:'skiBlue', skier_straight:'skiBlue', skier_shoulder_front:'skiLeftShoulder', skier_shoulder_back:'skiRightShoulder', snowplow:'skiPlow', plow:'skiPlow', snowboarder:'boarder', sled:'sled', snowmobile:'snowmobile', groomer:'groomer', snowcat:'groomer', injured:'injured', tree:'tree', fence:'fence' };
     const AI_ADD_TYPE = { sign:'sign', text:'text', velocity:'velocity', dimension:'bemassung', line:'line', arrow:'arrow', vshape:'vshape', rect:'rect', box:'rect', embankment:'boeschung', boeschung:'boeschung', liftpole:'liftpole' };
     function aiFindTemplate(key) { key = String(key || '').toLowerCase(); if (AI_ADD_ASSET[key]) return TEMPLATES.find(t => t.assetKey === AI_ADD_ASSET[key]) || null; if (AI_ADD_TYPE[key]) return TEMPLATES.find(t => t.type === AI_ADD_TYPE[key]) || null; return null; }
-    function aiObjDTO(p) { const d = { id: p.id, type: p.type, x: Math.round(p.x + p.width / 2), y: Math.round(p.y + p.height / 2), width: Math.round(p.width), height: Math.round(p.height), rotation: Math.round(p.rotation) }; if (p.assetKey) d.assetKey = p.assetKey; if (p.color) d.color = p.color; if (p.text !== undefined) d.text = p.text; if (p.shape) d.shape = p.shape; if (p.type === 'bemassung') { d.auto = p.auto === true; if (d.auto) d.width = p.width; } d.label = getGermanLabel(p); return d; }
+    function aiObjDTO(p) { const d = { id: p.id, type: p.type, x: Math.round(p.x + p.width / 2), y: Math.round(p.y + p.height / 2), width: Math.round(p.width), height: Math.round(p.height), rotation: Math.round(p.rotation) }; if (p.assetKey) d.assetKey = p.assetKey; if (p.color) d.color = p.color; if (p.text !== undefined) d.text = p.text; if (p.wrap) d.wrap = p.wrap; if (p.shape) d.shape = p.shape; if (p.type === 'bemassung') { d.auto = p.auto === true; if (d.auto) d.width = p.width; } d.label = getGermanLabel(p); return d; }
 
     // Projekt-JSON (objects+scene) validiert übernehmen — genutzt von Datei-Import UND load_project
     function applyLoadedProject(data) {
@@ -2987,7 +3058,11 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
                     obj.x = cx - w / 2; obj.y = cy - h / 2;
                     if (args.rotation !== undefined) obj.rotation = _numClamp(args.rotation, 0, -100000, 100000);
                     if (args.color !== undefined && isColorable(obj)) { const c = aiResolveColor(args.color); if (c) obj.color = c; }
-                    if (args.text !== undefined && (obj.type === 'text' || obj.type === 'velocity' || obj.type === 'bemassung' || obj.type === 'sign')) { obj.text = String(args.text).slice(0, 500); if (obj.type === 'bemassung') obj.auto = false; }
+                    if (args.text !== undefined && (obj.type === 'text' || obj.type === 'velocity' || obj.type === 'bemassung' || obj.type === 'sign')) {
+                        if (obj.type === 'text') { setTextContent(obj, String(args.text).slice(0, TEXT_MAX)); obj.x = cx - obj.width / 2; obj.y = cy - obj.height / 2; }
+                        else obj.text = String(args.text).slice(0, 500);
+                        if (obj.type === 'bemassung') obj.auto = false;
+                    }
                     if (args.shape !== undefined && obj.type === 'sign' && SHAPE_KEYS.indexOf(args.shape) !== -1) obj.shape = args.shape;
                     activeObjects.push(obj); checkBounds(obj); renderDock();
                     announce(t('a11yAdded') + ' ' + getGermanLabel(obj));
@@ -3017,9 +3092,9 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
                 case 'set_text': {
                     const i = findObjById(args.id); if (i < 0) return { ok: false, error: 'ID nicht gefunden: ' + args.id };
                     const p = activeObjects[i]; if (!(p.type === 'text' || p.type === 'velocity' || p.type === 'bemassung' || p.type === 'sign')) return { ok: false, error: 'Objekt hat keinen Text' };
-                    p.text = String(args.text == null ? '' : args.text).slice(0, 500);
+                    const txt = String(args.text == null ? '' : args.text);
+                    if (p.type === 'text') { setTextContent(p, txt.slice(0, TEXT_MAX)); checkBounds(p); } else p.text = txt.slice(0, 500);
                     if (p.type === 'bemassung') p.auto = false; // 2026.12.0001: eigener Text
-                    if (p.type === 'text') { ctx.font = 'bold ' + p.height + 'px Arial'; p.width = ctx.measureText(p.text).width + 20; }
                     return { ok: true, id: p.id };
                 }
                 case 'delete_object': {
@@ -3163,7 +3238,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     function drawObject(p) {
         ctx.save(); ctx.translate(p.x + p.width/2, p.y + p.height/2); ctx.rotate(p.rotation * Math.PI / 180);
         if (p.type === 'sprite') { const img = isFigure(p) ? getColoredSprite(p.assetKey, p.color) : ASSETS[p.assetKey]; try { if (img && img.complete) ctx.drawImage(img, -p.width/2, -p.height/2, p.width, p.height); } catch(e){} } 
-        else if (p.type === 'text') { ctx.font = 'bold ' + p.height + 'px Arial'; ctx.fillStyle = p.color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.text, 0, 0); } 
+        else if (p.type === 'text') drawTextBlock(p);
         else if (p.type === 'rect') { ctx.fillStyle = p.color; ctx.shadowColor = 'rgba(0,0,0,0.2)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5; ctx.fillRect(-p.width/2, -p.height/2, p.width, p.height); }
         else if (p.type === 'line') { ctx.beginPath(); ctx.moveTo(-p.width/2, 0); ctx.lineTo(p.width/2, 0); ctx.strokeStyle = p.color; ctx.lineWidth = Math.max(4, p.height/5); ctx.lineCap = 'round'; ctx.stroke(); }
         else if (p.type === 'vshape') { ctx.beginPath(); ctx.moveTo(-p.width/2, -p.height/2); ctx.lineTo(0, p.height/2); ctx.lineTo(p.width/2, -p.height/2); ctx.strokeStyle = p.color; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.stroke(); } /* v120: feste Linienstärke (nur länger, nicht dicker) */

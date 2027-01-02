@@ -26,7 +26,8 @@ Importierte Objekte werden vor der Übernahme **validiert und normalisiert**:
   (Figuren + `tree`, `fence`). Alles andere wird verworfen.
 - **Feld-Validierung:** `x/y/width/height/rotation` werden auf endliche Zahlen
   geprüft und in sinnvolle Grenzen geklammert (Defaults bei Fehlwerten); `color`
-  nur bei gültigem Hex-Muster übernommen; `text` auf 500 Zeichen begrenzt.
+  nur bei gültigem Hex-Muster übernommen; `text` auf 500 Zeichen begrenzt
+  (Textfelder seit 2027.01.0005 auf 1000, siehe [ADR-0034](0034-mehrzeiliges-textfeld.md)).
 - **Gast-Limit auch beim Import:** ohne Lizenz werden überzählige Personen-Figuren
   verworfen (höchstens eine bleibt) — konsistent zu ADR-0012.
 

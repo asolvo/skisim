@@ -10,6 +10,7 @@
     - Geschwindigkeits-Vektor: Eingabe auf 9999 km/h begrenzt, Breite passt sich an
     - sanitizeScene: Klammerung/Whitelist der Szenario-Metadaten
     - Maßstab (ADR-0033): Maßzahl aus der Länge, Eingabe in Metern, Festlegen, alte Projekte
+    - Textfeld (ADR-0034): Umbruch, Zoom, Speichern/Laden, alte Projekte, Schild, KI
 
   Ausführen über den lokalen Static-Server, z. B.:
     http://localhost:8099/tests/logic.test.html
@@ -131,6 +132,28 @@
       const r = run(dim + "sceneMeta.pxPerM=33.7; openTextEditor(d); inp.value='7,25'; applyEdit(); const pr=JSON.parse(JSON.stringify(applyAiCommand('get_project',{}).project)); applyLoadedProject(pr); syncDimensions(); const rt=activeObjects[0].text; openSceneDialog(); applyScene(); return {rt, ppm:sceneMeta.pxPerM, s:[sanitizeScene({pxPerM:-1}).pxPerM, sanitizeScene({pxPerM:'x'}).pxPerM, sanitizeScene({pxPerM:1e9}).pxPerM]};");
       report('Maßstab: Speichern/Laden und unveränderter Szenario-Dialog erhalten ihn exakt', r.rt === '7,25 m' && r.ppm === 33.7 && r.s[0] === null && r.s[1] === null && r.s[2] === 5000, JSON.stringify(r));
     } catch (e) { report('Maßstab: Roundtrip', false, String(e)); }
+
+    // Mehrzeiliges Textfeld (ADR-0034)
+    const txt = "activeObjects.length=0; const p=createObject(TEMPLATES.find(t=>t.type==='text'),300,300); activeObjects.push(p); selectSingle(0); const area=document.getElementById('editArea'); const put=(o,v)=>{ openTextEditor(o); area.value=v; applyEdit(); }; ";
+    const check = (name, code, ok) => { try { const r = run(code); report(name, ok(r), JSON.stringify(r)); } catch (e) { report(name, false, String(e)); } };
+    check('Textfeld: Umbrüche bleiben, Schriftgröße gleich, Box wächst, Leerzeilen am Ende fallen weg',
+      txt + "put(p,'Eins\\nZwei\\n\\nVier\\n\\n'); const l=layoutText(p); return {t:p.text, n:l.lines.length, fs:l.fs, h:p.height};",
+      r => r.t === 'Eins\nZwei\n\nVier' && r.n === 4 && Math.abs(r.fs - 30) < 1e-6 && r.h === 142.5);
+    check('Textfeld: langer Text und überlanges Wort brechen um, Zoom ändert den Umbruch nicht',
+      txt + "put(p,'Der Skifahrer kam von links. '.repeat(6)+'x'.repeat(80)); const a=layoutText(p), w=p.width; performZoom(p,0.5); const b=layoutText(p); return {n:a.lines.length, w, same:a.lines.join('|')===b.lines.join('|'), fs:b.fs, all:a.lines.join('').replace(/ /g,'')===p.text.replace(/ /g,'')};",
+      r => r.n > 5 && r.w <= 620.5 && r.same && r.all && Math.abs(r.fs - 15) < 1e-6);
+    check('Textfeld: Speichern/Laden, Duplikat, KI-Projekt und Undo erhalten den Fließtext',
+      txt + "const long='Wort '.repeat(190)+'Ende'; put(p,long); const L=o=>layoutText(o).lines.join('|'), a=L(p); const file=JSON.stringify({objects:activeObjects}), ai=JSON.stringify(applyAiCommand('get_project',{}).project); addOrDuplicate(); const dup=L(activeObjects[1]); applyLoadedProject(JSON.parse(file)); const rt=L(activeObjects[0]); applyLoadedProject(JSON.parse(ai)); const k=L(activeObjects[0]); put(activeObjects[0],'kurz'); const h=activeObjects[0].height; undo(); return {dup:dup===a, rt:rt===a, ai:k===a, h:Math.round(h), undo:activeObjects[0].text===long};",
+      r => r.dup && r.rt && r.ai && r.h === 30 && r.undo);
+    check('Altes Projekt: langer einzeiliger Text bleibt einzeilig',
+      "const long='Sehr langer alter Text '.repeat(8); applyLoadedProject({objects:[{type:'text',text:long,color:'#000000',x:10,y:10,width:900,height:24,rotation:0}]}); const o=activeObjects[0], l=layoutText(o); return {n:l.lines.length, fs:l.fs, w:o.width};",
+      r => r.n === 1 && r.fs === 24 && r.w === 900);
+    check('Schild: früheres \\n erscheint als echte Zeile und bleibt zweizeilig',
+      "activeObjects.length=0; const s=createObject(TEMPLATES.find(t=>t.type==='sign'),300,300); activeObjects.push(s); s.text='LANG'+String.fromCharCode(92)+'nSAM'; openTextEditor(s); const v=document.getElementById('editArea').value; applyEdit(); return {v, t:s.text};",
+      r => r.v === 'LANG\nSAM' && r.t === 'LANG\nSAM');
+    check('KI: add_object/set_text mit langem Text umbrochen und zentriert',
+      "activeObjects.length=0; const a=applyAiCommand('add_object',{object:'text',x:640,y:400,text:'Bericht der Pistenrettung '.repeat(5)}); const o=activeObjects[0], n=layoutText(o).lines.length, cx=o.x+o.width/2, cy=o.y+o.height/2; applyAiCommand('set_text',{id:a.id,text:'kurz'}); return {n, cx:Math.round(cx), cy:Math.round(cy), fs:layoutText(o).fs};",
+      r => r.n > 1 && r.cx === 640 && r.cy === 400 && Math.abs(r.fs - 30) < 1e-6);
 
     summary.textContent = (fail === 0)
       ? ('Alle ' + pass + ' Tests grün ✓')
