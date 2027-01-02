@@ -45,7 +45,7 @@ geänderte Entscheidungen erhalten einen neuen ADR, der den alten *ersetzt*.
 | [0034](0034-mehrzeiliges-textfeld.md) | Textfeld mit mehrzeiligem Fließtext | Vorgeschlagen | 2027-01-02 |
 
 **Status der Umsetzung:** Umgesetzt & live — Cloudflare Worker deployed, 8 Lizenzen
-aktiv, Client aktuell **2027.01.0006** als `index.html` im Repo und via GitHub Pages online
+aktiv, Client aktuell **2027.01.0007** als `index.html` im Repo und via GitHub Pages online
 (https://asolvo.github.io/skisim/). Seit v107: Anzeige des Lizenz-Enddatums (v108),
 Gast-Gating & -Limit (v109/v110), In-App-Editor (v111), Objekt „Bemaßung" (v112),
 Responsive/Touch & Tastatur/A11y (v113–v115), Settings-Popup mit Theme & Sprache
@@ -90,5 +90,6 @@ Maßstabsleiste (2026.12.0001, ADR-0033), Schulterhaltungen der Skifahrer deutli
 Entwurfs-Export (2027.01.0003, Nachtrag zu ADR-0032), Baum als Fichte von oben
 (2027.01.0004, Nachtrag zu ADR-0015), Textfeld mit mehrzeiligem Fließtext
 (2027.01.0005, ADR-0034), Beschriftung und Rufzeichen lesbarer
-(2027.01.0006, Nachträge zu ADR-0033 und ADR-0023).
+(2027.01.0006, Nachträge zu ADR-0033 und ADR-0023), taillierte Ski und erkennbare
+Fahrtrichtung (2027.01.0007, Nachtrag zu ADR-0015).
 Produktivauslieferung auf `alpinesicherheit.com` erfolgt später durch den Betreiber.

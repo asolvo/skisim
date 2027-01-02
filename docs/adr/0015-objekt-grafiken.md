@@ -127,3 +127,20 @@ Größe (120 × 120), Ebene und Verhalten bleiben gleich, der Baum bleibt nicht 
 
 - **Verworfen:** dieselbe Fichte mit Schnee auf den Ästen (im Vergleich geprüft); auf
   der hellen Zeichenfläche hebt sie sich weniger klar ab.
+
+## Nachtrag (2027.01.0007): Fahrtrichtung erkennbar, taillierte Ski
+
+Ski und Snowboard waren vorne und hinten gleich geformt, die Fahrtrichtung verriet nur die
+Brille. Beim Rodler saß sie hinten am Helm, er schaute also scheinbar zurück.
+
+- **Ski** (alle Skifahrer und Pflugfahrer): Form eines Slalomcarvers mit breiter, flach
+  gerundeter Schaufel, schmaler Mitte und geradem Ende. Das Breitenverhältnis entspricht
+  einem aktuellen Modell (118-68-104 mm). Gezeichnet sind die Ski rund doppelt so breit wie
+  beim Standardmaßstab, damit sie erkennbar bleiben; die Länge ist unverändert.
+- **Snowboarder:** Board mit runder Spitze und geradem Ende, der Kopf ist zur Spitze
+  gedreht. In der Grundstellung geht die Fahrt nach **links**.
+- **Rodler:** Brille vorne am Helm, Kufen vorne nach innen gebogen.
+- **Gespeicherte Skizzen** zeigen die neuen Grafiken. Ein Snowboarder, der dort nach rechts
+  fahren sollte, muss gedreht werden.
+- **Verworfen** (im Vergleich geprüft): spitz zulaufende Ski, helle Spitzen,
+  Allmountain-Form, Ende mit Kerbe, Ski in echter Breite.
