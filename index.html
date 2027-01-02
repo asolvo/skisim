@@ -7,7 +7,8 @@ Christian Klingler, asolvo
 
 Neu in 2027.01.0005 (Mehrzeilige Texteingabe, ADR-0034):
 - Textfeld und Schild werden in einem Eingabefeld mit 5 Zeilen bearbeitet; längerer Text
-  scrollt. Enter macht eine neue Zeile, Strg+Enter oder OK übernimmt.
+  scrollt. Enter oder OK übernimmt, Umschalt+Enter macht eine neue Zeile. Auf Touch-Geräten
+  macht Enter die neue Zeile, übernommen wird mit OK.
 - Textfelder erscheinen auf der Skizze mehrzeilig und linksbündig, lange Zeilen werden
   automatisch umbrochen. Ein Textfeld fasst bis zu 1000 Zeichen (bisher gingen beim Laden
   alle Zeichen nach dem 500. verloren).
@@ -999,7 +1000,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             <li><strong>Fokus:</strong> Klick auf leerem Bereich entfernt Fokus.</li>
             <li><strong>Mehrfachauswahl:</strong> Rechteck aufziehen; <span class="key-badge">Umschalt</span>+Klick ergänzt. Ausgewählte gemeinsam ziehen.</li>
             <li><strong>Touch:</strong> 2 Finger zum Zoomen & Drehen.</li>
-            <li><strong>Text/Vektor/Bemaßung:</strong> <span class="key-badge">Enter</span> oder <strong>Doppelklick</strong>. Im Textfeld: <span class="key-badge">Enter</span> neue Zeile, <span class="key-badge">Strg+Enter</span> übernehmen.</li>
+            <li><strong>Text/Vektor/Bemaßung:</strong> <span class="key-badge">Enter</span> oder <strong>Doppelklick</strong>. Im Textfeld: <span class="key-badge">Umschalt+Enter</span> neue Zeile, <span class="key-badge">Enter</span> übernehmen.</li>
             <li><strong>Farbe:</strong> Taste <span class="key-badge">c</span> oder Farbleiste (bei Auswahl).</li>
             <li><strong>Hinzufügen:</strong> Taste <span class="key-badge">Einfg</span> (dupliziert Auswahl).</li>
             <li><strong>Löschen:</strong> Taste <span class="key-badge">Entf</span> oder zurück ins Dock ziehen.</li>
@@ -1149,7 +1150,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             <li><strong>Fokus:</strong> Klick auf leerem Bereich entfernt Fokus.</li>
             <li><strong>Mehrfachauswahl:</strong> Rechteck aufziehen; <span class="key-badge">Umschalt</span>+Klick ergänzt. Ausgewählte gemeinsam ziehen.</li>
             <li><strong>Touch:</strong> 2 Finger zum Zoomen & Drehen.</li>
-            <li><strong>Text/Vektor/Bemaßung:</strong> <span class="key-badge">Enter</span> oder <strong>Doppelklick</strong>. Im Textfeld: <span class="key-badge">Enter</span> neue Zeile, <span class="key-badge">Strg+Enter</span> übernehmen.</li>
+            <li><strong>Text/Vektor/Bemaßung:</strong> <span class="key-badge">Enter</span> oder <strong>Doppelklick</strong>. Im Textfeld: <span class="key-badge">Umschalt+Enter</span> neue Zeile, <span class="key-badge">Enter</span> übernehmen.</li>
             <li><strong>Farbe:</strong> Taste <span class="key-badge">c</span> oder Farbleiste (bei Auswahl).</li>
             <li><strong>Hinzufügen:</strong> Taste <span class="key-badge">Einfg</span> (dupliziert Auswahl).</li>
             <li><strong>Löschen:</strong> Taste <span class="key-badge">Entf</span> oder zurück ins Dock ziehen.</li>
@@ -1195,7 +1196,7 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
             <li><strong>Focus:</strong> Click empty area to deselect.</li>
             <li><strong>Multi-select:</strong> drag a rectangle; <span class="key-badge">Shift</span>+click adds. Drag the selection together.</li>
             <li><strong>Touch:</strong> 2 fingers to zoom & rotate.</li>
-            <li><strong>Text/Vector/Dimension:</strong> <span class="key-badge">Enter</span> or <strong>double-click</strong>. In the text box: <span class="key-badge">Enter</span> new line, <span class="key-badge">Ctrl+Enter</span> apply.</li>
+            <li><strong>Text/Vector/Dimension:</strong> <span class="key-badge">Enter</span> or <strong>double-click</strong>. In the text box: <span class="key-badge">Shift+Enter</span> new line, <span class="key-badge">Enter</span> apply.</li>
             <li><strong>Color:</strong> key <span class="key-badge">c</span> or color bar (when selected).</li>
             <li><strong>Add:</strong> key <span class="key-badge">Ins</span> (duplicates selection).</li>
             <li><strong>Delete:</strong> key <span class="key-badge">Del</span> or drag back to dock.</li>
@@ -2182,10 +2183,12 @@ Server-Code & Lizenzverwaltung: siehe Ordner license-worker/.
     function closeEdit() { closeModal('editModal'); editTarget = null; editMode = null; }
     document.getElementById('editOkBtn').addEventListener('click', applyEdit);
     document.getElementById('editInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyEdit(); } });
-    document.getElementById('editArea').addEventListener('keydown', function (e) { // Enter = neue Zeile, Strg/Cmd+Enter = OK
-        if (e.key !== 'Enter') return;
-        if (e.ctrlKey || e.metaKey) { e.preventDefault(); applyEdit(); }
-        else if (e.repeat) e.preventDefault(); // gehaltenes Enter vom Öffnen des Dialogs darf den Text nicht ersetzen
+    document.getElementById('editArea').addEventListener('keydown', function (e) { // Enter = OK, Umschalt+Enter = neue Zeile
+        if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+        if (e.repeat) { e.preventDefault(); return; } // gehaltenes Enter vom Öffnen darf den Dialog nicht gleich wieder schließen
+        // Bildschirmtastaturen kennen kein Umschalt+Enter: dort macht Enter die neue Zeile, OK übernimmt
+        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && !e.ctrlKey && !e.metaKey) return;
+        e.preventDefault(); applyEdit();
     });
 
     function getTouchDist(t1, t2) { return Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY); }

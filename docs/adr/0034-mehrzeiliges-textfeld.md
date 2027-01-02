@@ -16,7 +16,8 @@ Zeile `\n` getippt werden.
 ## Entscheidung
 
 - **Eingabefeld mit 5 Zeilen** für Textfeld und Schild, längerer Text scrollt. `Enter`
-  macht eine neue Zeile, `Strg+Enter` (Mac: `Cmd+Enter`) oder OK übernimmt.
+  oder OK übernimmt, `Umschalt+Enter` macht eine neue Zeile. Auf Touch-Geräten macht
+  `Enter` die neue Zeile, weil Bildschirmtastaturen kein `Umschalt+Enter` kennen.
   Geschwindigkeit und Bemaßung bleiben einzeilig, dort übernimmt `Enter` wie bisher.
 - **Darstellung:** mehrzeilig und linksbündig. Zeilen werden spätestens nach der 20-fachen
   Schriftgröße umbrochen, auf schmalen Bildschirmen früher.
