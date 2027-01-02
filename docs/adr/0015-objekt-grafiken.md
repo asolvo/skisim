@@ -116,3 +116,14 @@ bleibt 100 × 80.
   Verletzungsstelle oder als Rettungskraft missverstehen. Das rote Kreuz auf weißem
   Grund ist zudem ein geschütztes Zeichen.
 - **Verworfen:** ausgestreckte, ganz rote Figur (im Vergleich geprüft).
+
+## Nachtrag (2027.01.0004): Baum als Fichte von oben
+
+Der Baum (`tree`) bestand aus vier übereinandergelegten, unregelmäßigen Sternen und
+wirkte künstlich. Jetzt ist er eine Fichte in Vogelperspektive: fünf Etagen aus
+einzelnen, gezackten Ästen, außen dunkel und zur Spitze hin heller. Bewusst **ohne
+Schlagschatten oder seitliches Licht**, damit die Grafik in jeder Drehung stimmt.
+Größe (120 × 120), Ebene und Verhalten bleiben gleich, der Baum bleibt nicht einfärbbar.
+
+- **Verworfen:** dieselbe Fichte mit Schnee auf den Ästen (im Vergleich geprüft); auf
+  der hellen Zeichenfläche hebt sie sich weniger klar ab.
